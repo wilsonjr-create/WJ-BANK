@@ -660,7 +660,7 @@
     },
     {
       "path": "services/banking-core/pom.xml",
-      "sha256": "4d445ebab75297f00a235c0eb6c4b3a8f046297db2a24c19bf1434928b78ef53"
+      "sha256": "4b8fb6ad474cfd856d9ae1b609063602965b9de55b0c445042cfd674307576fa"
     },
     {
       "path": "services/banking-core/src/main/java/eu/wjbank/core/BankingCoreApplication.java",
