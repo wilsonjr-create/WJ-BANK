@@ -4,6 +4,20 @@ const {spawnSync}=require("node:child_process");
 const root=path.resolve(__dirname,".."),web=path.join(root,"apps","web"),core=path.join(root,"services","banking-core");
 const mode=process.argv[2]||"verify",sha=x=>crypto.createHash("sha256").update(x).digest("hex");
 const scanner="aquasec/trivy:0.77.0",wait=ms=>new Promise(r=>setTimeout(r,ms));
+function scannerIdentity(platform,uid,gid){
+ // Bind-mounted output/cache are owned by the process creating them.
+ // A capability-dropped root in the scanner cannot write a runner-owned 0755 directory.
+ // Docker Desktop on Windows has different mount ownership; retain its existing identity.
+ if(platform==="win32")return [];
+ assert(Number.isInteger(uid)&&uid>=0&&Number.isInteger(gid)&&gid>=0,"Scanner host identity unavailable");
+ return ["--user",uid+":"+gid];
+}
+function scannerCommand(mount,scans,out,cache,name,identity){
+ return ["run","--rm","--cap-drop=ALL","--security-opt=no-new-privileges:true",...identity,
+  "--env","HOME=/tmp","--mount",mount(scans,"/scan",true),"--mount",mount(out,"/out"),"--mount",mount(cache,"/cache"),
+  scanner,"--cache-dir","/cache","image","--input","/scan/"+name+".tar","--scanners","vuln,secret","--list-all-pkgs",
+  "--format","json","--output","/out/"+name+".json","--timeout","10m","--no-progress"];
+}
 function source(p){return fs.readFileSync(path.join(root,p),"utf8");}
 function model(){
  const compose=source("infra/devops/compose.yml"),workflow=source(".github/workflows/wjbank-ci.yml"),entry=source("services/banking-core/container-entrypoint.sh");
@@ -27,6 +41,15 @@ function model(){
  assert(pgDocker.includes("FROM scratch AS runtime")&&pgDocker.includes("COPY --from=prepared / /")&&pgDocker.includes("apk info -e musl")&&pgDocker.includes("test ! -L /usr/local/bin/gosu"));
 
  assert(compose.includes("WJBANK_POSTGRES_IMAGE")&&!/^    image: postgres:17$/m.test(compose));
+ assert.deepEqual(scannerIdentity("linux",1001,1001),["--user","1001:1001"]);
+ assert.deepEqual(scannerIdentity("win32",undefined,undefined),[]);
+ assert.throws(()=>scannerIdentity("linux",undefined,1001));
+ const scanArgs=scannerCommand((p,t,ro=false)=>p+":"+t+(ro?":ro":""),"scan","out","cache","core",scannerIdentity("linux",1001,1001));
+ assert(scanArgs.includes("scan:/scan:ro")&&scanArgs.includes("cache:/cache")&&scanArgs.includes("out:/out"));
+ assert.equal(scanArgs[scanArgs.indexOf("--cache-dir")+1],"/cache");
+ assert.equal(scanArgs[scanArgs.indexOf("--user")+1],"1001:1001");
+ assert.equal(scanArgs[scanArgs.indexOf("--scanners")+1],"vuln,secret");
+ assert(scanArgs.includes("--cap-drop=ALL")&&scanArgs.includes("--security-opt=no-new-privileges:true")&&!scanArgs.some(a=>a.includes("docker.sock")));
  console.log("PASS | Infra isolada, migracao separada, imagens sem root, CI least privilege e politica de scan");
 }
 function scanPolicy(report){
@@ -113,7 +136,8 @@ async function verify(){
   for(const name of ["core","web","postgres"]){
    assert.equal(inspect(tags[name]).Id,result.images[name].id,"Imagem mudou antes do scan");
    docker(["save","--output",path.join(scans,name+".tar"),tags[name]],{timeout:300000});
-   docker(["run","--rm","--cap-drop=ALL","--security-opt=no-new-privileges:true","--mount",mount(scans,"/scan",true),"--mount",mount(out,"/out"),"--mount",mount(cache,"/root/.cache/trivy"),scanner,"image","--input","/scan/"+name+".tar","--scanners","vuln,secret","--list-all-pkgs","--format","json","--output","/out/"+name+".json","--timeout","10m","--no-progress"],{timeout:900000,live:true});
+   const identity=scannerIdentity(process.platform,process.getuid?.(),process.getgid?.());
+   docker(scannerCommand(mount,scans,out,cache,name,identity),{timeout:900000,live:true});
    const rawReport=JSON.parse(fs.readFileSync(path.join(out,name+".json"),"utf8"));
    assert.equal(rawReport.ArtifactType,"container_image","Tipo de artefato inesperado no scan");
    assert(rawReport.Metadata?.OS?.Family&&Array.isArray(rawReport.Results)&&rawReport.Results.length>0,"Scan sem inventario de sistema");

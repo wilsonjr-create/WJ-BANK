@@ -516,7 +516,7 @@
     },
     {
       "path": "scripts/wjbank-devops.cjs",
-      "sha256": "2530f322ad43897f02b52c6107674c3587b3e01851b71bebf7bb983e2552bf09"
+      "sha256": "737fcbc345ac712da56122c66f05f105ef1dd640eda016384a503d59963ce9ef"
     },
     {
       "path": "scripts/wjbank-exchange-check.cjs",
