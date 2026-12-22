@@ -1,0 +1,25 @@
+name: wjbank-local
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: wjbank
+      POSTGRES_USER: wjbank_admin
+      POSTGRES_PASSWORD: ${WJBANK_ADMIN_PASSWORD:?Run the local configuration first}
+      WJBANK_MIGRATOR_PASSWORD: ${WJBANK_MIGRATOR_PASSWORD:?Run the local configuration first}
+      WJBANK_APP_PASSWORD: ${WJBANK_APP_PASSWORD:?Run the local configuration first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5548:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U wjbank_admin -d wjbank"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 15s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+volumes:
+  postgres_data:

@@ -1,0 +1,77 @@
+# Monitoring only. Never attach to the banking PostgreSQL network.
+services:
+  exporter:
+    image: prom/node-exporter:v1.13.1
+    command: ["--collector.disable-defaults","--collector.textfile","--collector.textfile.directory=/snapshots","--web.listen-address=:9100"]
+    volumes:
+      - type: bind
+        source: ${WJBANK_MON_DIR:?Run monitoring configure}/snapshots
+        target: /snapshots
+        read_only: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    cpus: 0.25
+    networks: [telemetry]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus","--storage.tsdb.retention.time=7d","--storage.tsdb.retention.size=512MB"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./alerts.test.yml:/etc/prometheus/alerts.test.yml:ro
+      - prometheus_data:/prometheus
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    cpus: 0.75
+    networks: [telemetry]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: wjbank-ops
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SECURITY_DATA_SOURCE_PROXY_WHITELIST: prometheus:9090
+      GF_LOG_MODE: console
+      GF_LOG_LEVEL: warn
+    secrets: [grafana_password]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - target: 3000
+        published: "${WJBANK_GRAFANA_PORT:-3300}"
+        host_ip: "127.0.0.1"
+        protocol: tcp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    cpus: 0.75
+    networks: [telemetry, grafana_ingress]
+    restart: unless-stopped
+networks:
+  telemetry:
+    internal: true
+  # Only Grafana joins this dedicated bridge so Docker can allocate a host port.
+  # Explicit loopback binding remains mandatory; no bank-network attachment.
+  grafana_ingress:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"
+volumes:
+  prometheus_data:
+  grafana_data:
+secrets:
+  grafana_password:
+    file: ${WJBANK_MON_DIR:?Run monitoring configure}/grafana-password

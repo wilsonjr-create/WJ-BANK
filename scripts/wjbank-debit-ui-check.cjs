@@ -1,0 +1,76 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const src=path.join(__dirname,"..","apps","web","src"),lib=path.join(src,"lib"),components=path.join(src,"components","dashboard");
+const read=name=>fs.readFileSync(path.join(components,name),"utf8");
+async function modelCheck(){
+  const {initialDebitDemo:initial,debitDemoReducer:reduce,dailyDebitSpent:spent,remainingTestBudget:budget,validDebitLimit,validDebitPurchase,MAX_DEBIT_ATTEMPTS}=await import(pathToFileURL(path.join(lib,"debit-card-demo.ts")).href);
+  const {CATALOG}=await import(pathToFileURL(path.join(lib,"i18n","catalog.ts")).href);
+  const {LANGUAGES}=await import(pathToFileURL(path.join(lib,"i18n","locale.ts")).href);
+  const now="2026-12-20T23:59:59Z",tomorrow="2026-12-21T00:00:00Z";
+  const buy=(s,opts={})=>reduce(s,{type:"purchase",id:"physical",channel:"chip",international:false,minor:100,at:now,accountActive:true,balanceMinor:2_485_090,...opts});
+  const result=(s,allowed,reason)=>{assert.equal(s.attempts.at(-1).approved,allowed);assert.equal(s.notice,reason);};
+  let s=initial(),other=initial();
+  s=reduce(s,{type:"create-virtual"});assert.equal(s.cards.length,2);
+  s=reduce(s,{type:"create-virtual"});assert.equal(s.cards.length,2);assert.equal(other.cards.length,1);
+  assert.equal(s.cards[1].controls.contactless,false);
+  assert.equal(reduce(s,{type:"control",id:"virtual",control:"contactless",enabled:true}).cards[1].controls.contactless,false);
+  console.log("PASS | Cartoes simulados, criacao virtual unica e isolamento de sessao");
+  assert(validDebitLimit(100));assert(validDebitLimit(500000));assert(!validDebitLimit(99));assert(!validDebitLimit(500001));assert(!validDebitLimit(100.5));assert(!validDebitPurchase(0));assert(!validDebitPurchase(1.1));
+  const immutable=s;
+  s=reduce(s,{type:"freeze",id:"physical",frozen:true});assert.equal(immutable.cards[0].frozen,false);
+  s=buy(s);result(s,false,"Cartão simulado bloqueado.");
+  assert.equal(spent(s,"physical",now),0);
+  s=reduce(s,{type:"freeze",id:"physical",frozen:false});
+  s=buy(s,{accountActive:false});result(s,false,"A conta não está ativa.");
+  s=reduce(s,{type:"control",id:"physical",control:"online",enabled:false});
+  s=buy(s,{channel:"online"});result(s,false,"Compras online desativadas.");
+  s=reduce(s,{type:"control",id:"physical",control:"contactless",enabled:false});
+  s=buy(s,{channel:"contactless"});result(s,false,"Pagamento por aproximação desativado.");
+  s=buy(s,{international:true});result(s,false,"Compras internacionais desativadas.");
+  s=buy(s,{id:"virtual",channel:"chip"});result(s,false,"Canal indisponível para este cartão.");
+  s=buy(s,{id:"virtual",channel:"contactless"});result(s,false,"Canal indisponível para este cartão.");
+  assert.equal(budget(s,2485090),2485090);
+  console.log("PASS | Bloqueio, canais, compras internacionais, conta inativa e recusas sem consumo");
+  s=reduce(s,{type:"limit",id:"physical",minor:1000});assert.equal(s.cards[0].limitMinor,1000);
+  assert.equal(reduce(s,{type:"limit",id:"physical",minor:1}).cards[0].limitMinor,1000);
+  s=buy(s,{minor:999});result(s,true,"Compra simulada aprovada.");
+  s=buy(s,{minor:1});result(s,true,"Compra simulada aprovada.");
+  s=buy(s,{minor:1});result(s,false,"Limite diário simulado excedido.");
+  assert.equal(spent(s,"physical",now),1000);assert.equal(spent(s,"physical",tomorrow),0);
+  s=buy(s,{minor:200,at:tomorrow,balanceMinor:1200});result(s,true,"Compra simulada aprovada.");assert.equal(budget(s,1200),0);
+  s=buy(s,{id:"virtual",channel:"online",minor:1,at:tomorrow,balanceMinor:1200});result(s,false,"Orçamento de teste insuficiente.");
+  s=buy(s,{id:"virtual",channel:"online",minor:1,at:tomorrow,balanceMinor:1201});result(s,true,"Compra simulada aprovada.");
+  assert.equal(spent(s,"virtual",tomorrow),1);assert.equal(budget(s,1201),0);
+  console.log("PASS | Limites por cartao, centavos exatos, virada UTC e orcamento compartilhado");
+  let full=initial();for(let i=0;i<MAX_DEBIT_ATTEMPTS;i++)full=buy(full);
+  assert.equal(full.attempts.length,MAX_DEBIT_ATTEMPTS);
+  assert.equal(buy(full).attempts.length,MAX_DEBIT_ATTEMPTS);
+  const reset=reduce(full,{type:"reset"});assert.deepEqual(reset.cards,initial().cards);assert.deepEqual(reset.attempts,[]);assert.equal(other.attempts.length,0);
+  console.log("PASS | Historico limitado, reset e estado independente");
+  const page=read("debit-cards-page.tsx"),model=fs.readFileSync(path.join(lib,"debit-card-demo.ts"),"utf8"),shell=read("dashboard-shell.tsx"),widgets=read("dashboard-widgets.tsx");
+  assert.match(read("dashboard-section.tsx"),/case "debit-cards":return <DebitCardsPage\/>/);
+  assert.match(shell,/key=\{banking.state.snapshot.identity.scopeId\}/);
+  assert.match(shell,/useReducer\(debitDemoReducer,undefined,initialDebitDemo\)/);
+  assert.doesNotMatch(page+model,/postBanking|fetch\(|localStorage|sessionStorage|document.cookie/);
+  assert.match(page,/if\(!visible\)return/);
+  assert.match(page,/visible\?eur\(minor\):"••••"/);
+  const keys=[...page.matchAll(/\bt\("([^"]+)"\)/g)].map(m=>m[1]);
+  for(const key of [...keys,...[...page.matchAll(/"([^"\n]+)"/g),...model.matchAll(/"([^"\n]+)"/g)].map(m=>m[1]).filter(k=>/[áéíóúãõçêàâ]|^[A-Z][a-z]+(?: |$)/.test(k))]){
+    for(const lang of LANGUAGES)assert(CATALOG[key]?.[lang.locale],key+" / "+lang.locale);
+  }
+  for(const key of ["Chip","Ativo","Bloqueado","Aprovada","Recusada","Resultado","Cancelar","Doméstica","Internacional","Cartão físico","Cartão virtual","Um ponto de saldo disponível."])for(const lang of LANGUAGES)assert(CATALOG[key]?.[lang.locale],key+" / "+lang.locale);
+  const one=widgets.split("if(points.length===1)")[1]?.split("const { low, high, ticks }")[0];
+  assert(one);assert.match(one,/point.cents/);assert.match(one,/<circle/);assert.doesNotMatch(one,/<path|<polyline/);
+  assert.match(widgets,/ledgerHistory\(snapshot,period\)/);
+  console.log("PASS | Rota Cards, nove idiomas, privacidade, grafico de um ponto sem dados inventados e nenhum acesso financeiro");
+}
+async function main(){
+  await modelCheck();if(process.argv[2]==="model")return;if(process.argv[2])throw Error("Use model ou sem argumento");
+  const response=await fetch("http://127.0.0.1:3000/dashboard/debit-cards",{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+  assert.equal(response.status,200);
+  const html=await response.text();assert.match(html,/data-wj-view="dashboard-gate"/);assert.doesNotMatch(html,/data-wj-debit-page="true"/);
+  const api=await fetch("http://127.0.0.1:3000/api/banking/dashboard",{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+  assert.equal(api.status,401);console.log("PASS | Rota Debit Cards e API protegem dados de sessoes anonimas");
+}
+main().catch(e=>{console.error("STOP | "+e.message);process.exitCode=1;});

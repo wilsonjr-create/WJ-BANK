@@ -1,0 +1,47 @@
+groups:
+  - name: wjbank-operations
+    rules:
+      - alert: WJBankCollectorUnavailable
+        expr: (time() - wjbank_snapshot_timestamp_seconds > 90) or absent(wjbank_snapshot_timestamp_seconds) or (up{job="wjbank-local"} == 0)
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Monitoring snapshot missing or stale"}
+      - alert: WJBankBackendUnavailable
+        expr: wjbank_backend_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Banking API health or authenticated metrics unavailable"}
+      - alert: WJBankPostgresUnavailable
+        expr: wjbank_postgres_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "PostgreSQL read-only probe unavailable"}
+      - alert: WJBankWebUnavailable
+        expr: wjbank_web_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Next.js HTTP probe unavailable"}
+      - alert: WJBankHighServerErrorRate
+        expr: (sum(rate(wjbank_http_duration_seconds_count{status=~"500|503|5XX_OTHER"}[5m])) / clamp_min(sum(rate(wjbank_http_duration_seconds_count[5m])), 0.001) > 0.05) and (sum(increase(wjbank_http_duration_seconds_count[5m])) >= 20)
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Banking API 5xx exceeds initial local error budget"}
+      - alert: WJBankHighLatency
+        expr: (histogram_quantile(0.95, sum by (le) (rate(wjbank_http_duration_seconds_bucket[5m]))) > 1.5) and (sum(increase(wjbank_http_duration_seconds_count[5m])) >= 20)
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Banking API p95 above 1.5 seconds"}
+      - alert: WJBankPoolPressure
+        expr: hikaricp_connections_pending > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Database pool has waiting requests"}
+      - alert: WJBankPostgresDeadlock
+        expr: increase(wjbank_postgres_deadlocks_total[5m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "PostgreSQL deadlock detected"}
+      - alert: WJBankRateLimitPressure
+        expr: sum(increase(wjbank_http_duration_seconds_count{status="429"}[5m])) >= 10
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Elevated rate-limit refusals; investigate without relaxing limits"}

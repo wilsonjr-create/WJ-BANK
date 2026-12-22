@@ -1,0 +1,85 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const src=path.join(__dirname,"..","apps","web","src"),lib=path.join(src,"lib"),components=path.join(src,"components","dashboard");
+const load=file=>import(pathToFileURL(path.join(lib,file)).href);
+const read=file=>fs.readFileSync(path.join(components,file),"utf8");
+const scope="11111111-1111-1111-1111-111111111111",other="22222222-2222-2222-2222-222222222222",sender="WJ-SIM-AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",recipient="WJ-SIM-BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB",operation={key:"33333333-3333-3333-3333-333333333333",recipientRef:recipient,amountMinor:"2501"};
+const now="2026-12-20T12:00:00Z";
+function row(n,date,amount,ref=recipient,type="INTERNAL_TRANSFER"){return {journalId:"00000000-0000-0000-0000-"+String(n).padStart(12,"0"),transferId:"10000000-0000-0000-0000-"+String(n).padStart(12,"0"),counterpartRef:ref,recordedAt:date,amountMinor:String(amount),operationType:type};}
+async function modelCheck(){
+ const {transferDraftError,decodeTransferReceipt,definitiveTransferRejection,transferRows,filterTransferRows,summarizeTransfers,recentTransferReferences,transferReceiptText,createTransferPendingStore,MAX_TRANSFER_MINOR}=await load("banking-model.ts");
+ const {parseEuroCents}=await load("account-tools-model.ts");
+ const {accountActivityCsv}=await load("account-page-model.ts");
+ const {CATALOG}=await load("i18n/catalog.ts");
+ const {LANGUAGES}=await load("i18n/locale.ts");
+ const snapshot={identity:{kind:"REGISTERED",scopeId:scope},account:{status:"ACTIVE",publicRef:sender,balanceMinor:"100000000"},capturedAt:now,movements:[]};
+ assert.equal(transferDraftError(snapshot,recipient,parseEuroCents("25,01")),"");
+ assert.equal(transferDraftError(snapshot,recipient,MAX_TRANSFER_MINOR),"");
+ for(const amount of [null,0,-1,1.5,MAX_TRANSFER_MINOR+1,NaN])assert(transferDraftError(snapshot,recipient,amount));
+ assert.equal(transferDraftError(snapshot,sender,1),"Não pode transferir para a sua própria conta.");
+ assert(transferDraftError(snapshot,"WJ-SIM-fake",1));
+ assert.equal(transferDraftError({...snapshot,account:{...snapshot.account,balanceMinor:"100"}},recipient,101),"Saldo insuficiente para a transferência.");
+ assert(transferDraftError({...snapshot,identity:{kind:"DEMO",scopeId:scope}},recipient,1));
+ assert(transferDraftError({...snapshot,account:{...snapshot.account,status:"FROZEN"}},recipient,1));
+ assert(transferDraftError({...snapshot,account:null},recipient,1));
+ console.log("PASS | Cadastro, conta ativa, referencia, saldo, autotransferencia e centavos exatos");
+ const fakeReceipt={transferId:"44444444-4444-4444-4444-444444444444",recipientRef:recipient,amountMinor:"2501",currency:"EUR",recordedAt:now,replayed:false,simulated:true};
+ assert.deepEqual(decodeTransferReceipt(fakeReceipt,operation),fakeReceipt);
+ assert.equal(decodeTransferReceipt({...fakeReceipt,replayed:true},operation).replayed,true);
+ for(const r of [{...fakeReceipt,amountMinor:"2502"},{...fakeReceipt,recipientRef:sender},{...fakeReceipt,simulated:false},{...fakeReceipt,currency:"USD"},{...fakeReceipt,transferId:"invalid"},{...fakeReceipt,recordedAt:"invalid"},{...fakeReceipt,replayed:undefined},null])assert.throws(()=>decodeTransferReceipt(r,operation));
+ assert(definitiveTransferRejection(409,"INSUFFICIENT_FUNDS"));assert(definitiveTransferRejection(404,"RECIPIENT_UNAVAILABLE"));assert(definitiveTransferRejection(400,"SELF_TRANSFER"));assert(definitiveTransferRejection(409,"SENDER_ACCOUNT_UNAVAILABLE"));assert(definitiveTransferRejection(400,"INVALID_TRANSFER"));
+ for(const [status,code] of [[409,"IDEMPOTENCY_CONFLICT"],[401,"SESSION_EXPIRED"],[409,"SESSION_CHANGED"],[503,"BANKING_UNAVAILABLE"],[500,"INSUFFICIENT_FUNDS"],[409,"OPERATION_IN_PROGRESS"],[403,"REQUEST_REJECTED"]])assert(!definitiveTransferRejection(status,code));
+ console.log("PASS | Comprovativo estrito, replay e classificacao conservadora de falhas");
+ const storageMap=new Map();
+ const storage={getItem:key=>storageMap.get(key)??null,setItem:(key,value)=>storageMap.set(key,value),removeItem:key=>storageMap.delete(key)};
+ let store=createTransferPendingStore(()=>storage);
+ assert(store.claim(scope));assert(!store.claim(scope));assert(store.claim(other));
+ assert(store.save(scope,operation));assert.deepEqual(store.read(scope),operation);assert.equal(store.read(other),null);
+ const detached=store.read(scope);detached.amountMinor="9999";assert.deepEqual(store.read(scope),operation);
+ assert(!store.save(scope,{...operation,amountMinor:"2502"}));assert(!store.clear(scope,{...operation,amountMinor:"2502"}));
+ assert(store.save(scope,{...operation}));store.release(scope);assert(store.claim(scope));
+ store=createTransferPendingStore(()=>storage);assert.deepEqual(store.read(scope),operation);
+ assert(store.save(scope,operation));assert(store.clear(scope,operation));assert.equal(store.read(scope),null);
+ assert.equal(createTransferPendingStore(()=>storage).read(scope),null);
+ const offline=createTransferPendingStore(()=>{throw Error("blocked");});assert(offline.save(scope,operation));assert.deepEqual(offline.read(scope),operation);assert(offline.clear(scope,operation));assert.equal(offline.read(scope),null);
+ assert(!offline.save("bad",operation));assert(!offline.save(scope,{...operation,recipientRef:"fake"}));
+ console.log("PASS | Chave e payload imutaveis, recuperacao apos recarga, bloqueio concorrente e isolamento de escopos");
+ const data=[row(1,"2026-12-20T11:00:00Z",-2501),row(2,"2026-12-14T00:00:00Z",1000),row(3,"2026-12-13T23:59:59Z",-100),row(4,"2026-12-20T12:00:01Z",100),row(5,"2026-12-18T00:00:00Z",2485090,null,"OPENING_FUNDING"),row(6,"2026-12-18T00:00:00Z",-25,null),row(7,"2026-12-20T10:00:00Z",1,sender),row(8,"2026-12-20T09:00:00Z",0)];
+ const rows=transferRows({...snapshot,movements:data});
+ assert.deepEqual(rows.map(r=>r.amount),[-2501,1,1000,-100]);
+ assert.deepEqual(summarizeTransfers(rows),{sent:2601,received:1001,sentCount:2,receivedCount:2,count:4});
+ assert.equal(filterTransferRows(rows,now,"all",7,"",true).length,3);
+ assert.equal(filterTransferRows(rows,now,"sent","all","",true).length,2);
+ assert.equal(filterTransferRows(rows,now,"received","all",recipient.toLowerCase(),true).length,1);
+ assert.equal(filterTransferRows(rows,now,"all","all","no match",false).length,4);
+ assert.deepEqual(recentTransferReferences(rows),[recipient,sender]);
+ const csv=accountActivityCsv(rows);assert.match(csv,/true,"2026-12-20T11:00:00.000Z","INTERNAL_TRANSFER",-25\.01,EUR/);
+ const txt=transferReceiptText(rows[0]);assert.match(txt,/SIMULATION \/ NO REAL MONEY/);assert.match(txt,/Direction: SENT/);assert.match(txt,/Amount: 25\.01 EUR/);assert.match(txt,new RegExp(rows[0].transferId));
+ assert.match(transferReceiptText(rows[1]),/Direction: RECEIVED/);
+ console.log("PASS | Historico do ledger, filtros UTC, busca, totais, CSV e comprovativo ficticio");
+ const page=read("transfers-page.tsx"),shell=read("dashboard-shell.tsx"),section=read("dashboard-section.tsx"),dialog=fs.readFileSync(path.join(src,"components","banking-dialogs.tsx"),"utf8");
+ assert.match(section,/case "transfers":return <TransfersPage\/>/);assert.match(shell,/router.push\("\/dashboard\/transfers"\)/);assert.doesNotMatch(dialog,/export function TransferDialog/);
+ assert.match(shell,/key=\{banking.state.snapshot.identity.scopeId\}/);
+ assert.match(shell,/postBanking\("transfers",\{recipientRef:operation.recipientRef,amountMinor:operation.amountMinor\},operation.key,scope\)/);
+ assert.match(page,/function prepare\(/);assert.match(page,/setReview\(\{recipientRef:normalized,amountMinor:String\(amountMinor\)\}\)/);
+ assert.match(page,/pendingTransfers.save\(scope,operation\)/);assert.match(page,/await executeTransfer\(operation\)/);assert.match(page,/pendingTransfers.clear\(scope,operation\)/);
+ assert.match(page,/if\(!visible\|\|busy\|\|receipt\|\|!registered\)return/);assert.match(page,/visible\?eur\(minor\):"••••"/);
+ assert.doesNotMatch(page,/fetch\(|postBanking\(|localStorage|document.cookie/);
+ const keys=[...page.matchAll(/\bt\("([^"]+)"\)/g)].map(m=>m[1]);
+ const dynamic=[...page.matchAll(/"([^"\n]+)"/g)].map(m=>m[1]).filter(k=>/[áéíóúãõçêàâ]|^[A-Z][a-z]+(?: |$)/.test(k));
+ for(const key of [...new Set([...keys,...dynamic,"dias","Máximo","Todas","Enviadas","Recebidas","FROZEN","CLOSED"])]){
+  for(const lang of LANGUAGES)assert(CATALOG[key]?.[lang.locale],key+" / "+lang.locale);
+ }
+ console.log("PASS | Fluxo unico de revisao, encaminhamento, privacidade, nove idiomas e API existente");
+}
+async function main(){
+ await modelCheck();if(process.argv[2]==="model")return;if(process.argv[2])throw Error("Use model ou sem argumento");
+ const base="http://127.0.0.1:3000",response=await fetch(base+"/dashboard/transfers",{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ assert.equal(response.status,200);const html=await response.text();assert.match(html,/data-wj-view="dashboard-gate"/);assert.doesNotMatch(html,/data-wj-transfer-page="true"/);
+ const api=await fetch(base+"/api/banking/dashboard",{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ assert.equal(api.status,401);
+ const post=await fetch(base+"/api/banking/transfers",{method:"POST",headers:{Origin:base,"Content-Type":"application/json","X-WJ-Expected-Scope":scope,"Idempotency-Key":operation.key},body:JSON.stringify({recipientRef:recipient,amountMinor:"1"}),cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ assert.equal(post.status,401);console.log("PASS | Rota e API anonimas bloqueadas; nenhum cadastro, credito ou transferencia de teste criada");
+}
+main().catch(e=>{console.error("STOP | "+e.message);process.exitCode=1;});

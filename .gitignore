@@ -1,0 +1,49 @@
+# Java
+target/
+*.class
+# Node
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+# Local
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.log
+.DS_Store
+
+# Local homologation reports
+reports/
+
+# Local monitoring secrets and snapshots
+infra/monitoring/.local/
+
+# Disaster recovery artifacts and keys (keep outside checkout)
+*.wjdr
+*.wjdr.partial-*
+.wjbank-backup.lock
+*.backup.key
+
+# Private local material and editor/workspace artifacts
+.wjbank*/
+.wjbank-*
+.codex/
+.gpt/
+.chatgpt/
+.claude/
+.cursor/
+*.pem
+*.p12
+*.pfx
+*.key
+*.dump
+*.backup
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+apps/web/public/flags/

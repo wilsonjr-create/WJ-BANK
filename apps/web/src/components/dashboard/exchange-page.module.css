@@ -1,0 +1,47 @@
+.marketHeader{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:6px 0 9px;flex-wrap:wrap}
+.marketHeader h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.04em;margin:7px 0;font-weight:650;color:var(--ink)}
+.marketHeader p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--steel);font-size:11px;font-weight:650}
+.flag{display:inline-block;object-fit:cover;vertical-align:middle;border-radius:2px;width:23px;height:15px;flex:none}
+.headerRight{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.headerRight small,.status{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.status i{width:7px;height:7px;background:var(--muted);border-radius:50%}.status i[data-ready=true]{background:var(--positive)}
+.topGrid,.bottomGrid{display:grid;gap:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.bottomGrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+.side{display:grid;gap:15px;min-width:0}
+.converter,.chart{min-height:340px}.form{display:grid;gap:12px}
+.exchangeField{display:grid;gap:8px;background:var(--dashboard-inset);padding:14px 15px;border-radius:9px;color:var(--muted);font-size:12px}
+.exchangeField>div{display:flex;align-items:center;gap:8px;min-width:0}
+.exchangeField select{background:transparent;border:0;color:var(--ink);font-weight:650;font-size:14px;min-width:64px}
+.exchangeField select option{background:var(--dashboard-inset);color:var(--ink)}
+.exchangeField input,.exchangeField output{background:transparent;border:0;color:var(--ink);text-align:end;min-width:0;width:100%;font-size:clamp(18px,1.7vw,26px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.03em;overflow-wrap:anywhere}
+.swapLine,.fee,.range{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.swapLine{padding-inline:8px}.fee strong,.range strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.iconButton{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:7px;color:var(--steel);background:var(--dashboard-inset);flex:none;transition:background .18s ease}
+.iconButton:hover,.iconButton[aria-pressed=true]{background:var(--dashboard-feature)}
+.periods{display:flex;gap:2px;background:var(--dashboard-inset);padding:3px;border-radius:6px;flex-wrap:wrap}
+.periods button{font-size:11px;padding:7px;border:0;border-radius:4px;background:transparent;color:var(--muted)}
+.periods button[aria-pressed=true]{background:var(--dashboard-feature);color:var(--ink);font-weight:650}
+.chartValue{display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:12px}
+.chartValue strong{font-size:clamp(27px,2.5vw,36px);font-weight:650;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.plot{margin-top:auto;min-height:150px}.plot svg{width:100%;height:170px;display:block}.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.range{padding-top:10px;border-top:1px solid var(--line)}
+.search{display:flex;gap:9px;align-items:center;padding:10px 12px;background:var(--dashboard-inset);border-radius:7px;color:var(--muted)}
+.search input{width:100%;min-width:0;background:transparent;border:0;color:var(--ink);outline:none;font-size:13px}
+.tableHeader,.rateRow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.75fr) 34px;gap:10px;align-items:center}
+.tableHeader{font-size:11px;color:var(--muted);padding:0 8px}.tableHeader span:not(:first-child){text-align:end}
+.rateRow{padding:9px 8px;border-bottom:1px solid var(--line);transition:background .18s ease;border-radius:5px}
+.rateRow:last-child{border:0}.rateRow:hover,.rateRow[data-selected=true]{background:var(--dashboard-inset)}
+.currencyName{display:flex;align-items:center;gap:10px;min-width:0;border:0;background:transparent;text-align:start;color:var(--ink);padding:0}
+.currencyName>span,.alertRow>div,.historyRow>div{display:grid;gap:4px;min-width:0}
+.currencyName small,.alertRow small,.historyRow small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.rateRow>strong,.change{font-size:13px;text-align:end;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.change[data-direction=up]{color:var(--positive)}.change[data-direction=down]{color:#d08d8b}
+.alertGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alertRow,.historyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.historyRow>div:last-child{text-align:end}.historyRow strong{overflow-wrap:anywhere}
+.empty{min-height:100px;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--muted);font-size:12px;text-align:center}
+.notice{margin:0;background:var(--dashboard-inset);padding:12px;border-radius:7px;color:var(--ink);font-size:13px}
+@media(max-width:1050px){.topGrid,.bottomGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.marketHeader{gap:10px}.headerRight{gap:8px}.rateRow,.tableHeader{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.65fr) 30px;gap:5px;padding-inline:3px}.currencyName{gap:6px}.currencyName small{font-size:10px}.rateRow>strong,.change{font-size:11px}.flag{width:19px;height:13px}.chart .periods{max-width:145px}.iconButton{width:30px;height:30px}.plot svg{height:140px}.exchangeField{padding:11px}.exchangeField output{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.iconButton,.rateRow{transition:none}}

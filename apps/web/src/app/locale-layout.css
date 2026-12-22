@@ -1,0 +1,15 @@
+/* Localisation layout refinements only; original dashboard colours unchanged. */
+.brand,.bank-card,.credit-mini,.fx-board,.chart {direction:ltr}
+[dir="rtl"] .shell .topbar h1{margin-inline-end:0}
+[dir="rtl"] .shell .header-tools{margin-inline-start:auto;margin-left:0}
+[dir="rtl"] .shell .transaction-value{text-align:end}
+[dir="rtl"] .shell .sidebar{border-right:0;border-left:1px solid var(--line)}
+[dir="rtl"] .shell .amount,[dir="rtl"] .shell .credit-overview-value{direction:ltr;text-align:right}
+[dir="rtl"] input[autocomplete="username"], [dir="rtl"] input[inputmode="decimal"],[dir="rtl"] input[placeholder^="WJ-"]{direction:ltr;text-align:start}
+[dir="rtl"] .movement-dialog .detail-heading button{margin-inline-start:auto}
+@media(max-width:850px){[dir="rtl"] .shell .sidebar{inset:0 0 0 auto;transform:translateX(100%)}[dir="rtl"] .shell .sidebar.open{transform:translateX(0)}}
+@media(max-width:460px){.shell .topbar-controls{gap:4px}.shell .topbar-controls .profile span{width:34px;height:34px}.shell .topbar-controls .theme-toggle{width:31px;height:31px}.shell .topbar-controls .profile>svg{display:none}}
+
+@media(max-width:460px){.shell .mobile-brand{gap:5px}.shell .mobile-brand .brand{gap:4px}.shell .mobile-brand .brand-mark{width:30px;height:24px}.shell .mobile-brand .brand-name{font-size:12px}.shell .mobile-brand .icon-button{padding:2px}}
+@media(min-width:851px) and (max-width:1180px){.shell .topbar{gap:8px}.shell .topbar h1{font-size:clamp(18px,2vw,25px)}}
+.shell .grouped-nav a span{overflow:hidden;text-overflow:ellipsis;min-width:0}

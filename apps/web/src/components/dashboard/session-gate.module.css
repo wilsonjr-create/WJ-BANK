@@ -1,0 +1,6 @@
+.screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--background);color:var(--ink)}
+.box{width:min(100%,380px);display:grid;justify-items:center;text-align:center;gap:16px;padding:30px;background:var(--surface);border-radius:12px}
+.box h1{font-size:22px;margin:10px 0 0}
+.box p{color:var(--muted);font-size:14px;margin:0}
+.actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.actions button,.actions a{padding:10px 14px;border-radius:7px;background:var(--dashboard-feature);color:var(--ink);border:0;text-decoration:none;font-size:13px}

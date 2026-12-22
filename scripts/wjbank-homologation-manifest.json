@@ -1,0 +1,1074 @@
+{
+  "phase": "04.07",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "27b7faded09937e9e8e0bd133276f13157ce890f2e1ed05bf495497787741a60"
+    },
+    {
+      "path": ".github/workflows/wjbank-ci.yml",
+      "sha256": "8b76d03934953fe4496f3bb1e3263b7cf20e70fa7812b68b507feade0d186586"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "f088aa3b0537a650077b7c4417b7762d7fd0d2ba5b51bd4cfb2f3424e17c705f"
+    },
+    {
+      "path": "apps/web/.dockerignore",
+      "sha256": "d1a68715e16c467ef20bf3e57ae1f17aec3160d80f7a83e79520623da98bf18e"
+    },
+    {
+      "path": "apps/web/Dockerfile",
+      "sha256": "c8ae68b9a84bac40ab3d3a875f8e835bad2c716aa9e27205aa4d528b98ec9b29"
+    },
+    {
+      "path": "apps/web/next.config.mjs",
+      "sha256": "6f12c12d4e12cc8d28c3a4b99a8248b3a59fa25706b13099c7d8c50cbdadbec8"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "54b6ff743cd1356a32fd698939d319e895005cd7700266ce4aa58d6abde1d155"
+    },
+    {
+      "path": "apps/web/postcss.config.mjs",
+      "sha256": "e8c914a8d6e72f0df4490dfb4ec5ab2483a26cb097fbd4f4a390088806c7160b"
+    },
+    {
+      "path": "apps/web/scripts/sync-fx-flags.cjs",
+      "sha256": "12878ae08ab0c46f997a3f42ca06d9cfe987690db2eb736e6ec34a680410dbb5"
+    },
+    {
+      "path": "apps/web/src/app/api/banking/[...path]/route.ts",
+      "sha256": "f04f13cc2ae425cb032a951e0c50ff0a603a295b1b9d686bfaf651d5dea503f3"
+    },
+    {
+      "path": "apps/web/src/app/api/fx/route.ts",
+      "sha256": "76d59a15af5e7d07c0e10741c40da8b4055b9d3544a2bded82c6bfddb592e762"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/[section]/page.tsx",
+      "sha256": "3e20a4433c1bb75e3d44bdfa1f12d54e6e6acb95314e4aed910c15625807c309"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/dashboard-pages.css",
+      "sha256": "3194c4e30800e577989ad2465fba76a7004c23f0d49bdf660d8980ef9c779379"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/layout.tsx",
+      "sha256": "e791a17e9e31fa4ab60999d3478ad51c014ed2f902211825070ebeb8c264621c"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/page.tsx",
+      "sha256": "8e9895656d8a3a307e64e03ed85447aa0a4cdd9a2d01f833855a6bb7b4980fb4"
+    },
+    {
+      "path": "apps/web/src/app/globals.css",
+      "sha256": "3c0190b6ccba23c0dd772e8841cca54a8f2bef14cd2f76928ec5e9a4ef7b7141"
+    },
+    {
+      "path": "apps/web/src/app/icon.svg",
+      "sha256": "4cc66fdfd9d2deafd3bd974adebeaf001b0bb85f335fcd7bf6cb49078d28c306"
+    },
+    {
+      "path": "apps/web/src/app/layout.tsx",
+      "sha256": "cb43088c4437c391a3aba78d8e9c725dc08f017e58f3c9236775e7c37809ffd8"
+    },
+    {
+      "path": "apps/web/src/app/locale-layout.css",
+      "sha256": "385e1a7191cb183c5532f1aaec95e3e507b5df4484485dd234eadbc2bc734759"
+    },
+    {
+      "path": "apps/web/src/app/page.tsx",
+      "sha256": "469bcb91e6720941dc2cae3d31054a6bc52a2bed7a32130ab23aef2c052faac0"
+    },
+    {
+      "path": "apps/web/src/components/access-landing.module.css",
+      "sha256": "742448e410e324619157c2a8730cc1f5a63f0f9b22810708b7ec34e33ec590b9"
+    },
+    {
+      "path": "apps/web/src/components/access-landing.tsx",
+      "sha256": "e55c73eb4f914a53b5619d6a17def286920e2c8309cb29b9562e6ea73135b1d5"
+    },
+    {
+      "path": "apps/web/src/components/account-tools.tsx",
+      "sha256": "5c75113512ed4157dc2021b07299fcb71d1a05a4c38fe6c0a897b4d84aa4b54a"
+    },
+    {
+      "path": "apps/web/src/components/bank-brand.tsx",
+      "sha256": "a71d0da27ba45d15c0b278e156360ad86793e014ac9cd07246b73694c93251ba"
+    },
+    {
+      "path": "apps/web/src/components/banking-dialogs.tsx",
+      "sha256": "1c1ac0c8fe42190dc98f72ad0bc60cce39a1c0704e1925a52b5dd8fd8034cd88"
+    },
+    {
+      "path": "apps/web/src/components/banking-services.tsx",
+      "sha256": "9843a63692a63d057320756963e30fb4c1e96e158f4e14dbdda6aa6588251b98"
+    },
+    {
+      "path": "apps/web/src/components/customer-access.module.css",
+      "sha256": "e9d56d1abfa83b4e3fb0a60b4b8f9ac0b073dbaba33e082d9baa201574d73a3f"
+    },
+    {
+      "path": "apps/web/src/components/dashboard-motion.tsx",
+      "sha256": "bb0fe7cfd8344a84cac4a73c053e5ae33df53277f6f95d541d6dc6edaeb47cdf"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/account-page.module.css",
+      "sha256": "ae89764898e1f02e946f0a8f915bed54e8dab4812a3405e0207314f67c3b2027"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/account-page.tsx",
+      "sha256": "45556c0031a1e9db989bb00b09f714603f0c3dc94fd58c189d7ced5830dd4654"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/benefits-page.module.css",
+      "sha256": "d06b95c8ff6d7864f2bae7c365b14a6a5d100c43f477584c6c32a554b84640d3"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/benefits-page.tsx",
+      "sha256": "2fe5c136456ff07d1ab93c1c8057c462b427eb242b66932022d6f5b1c83288ef"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/credit-cards-page.module.css",
+      "sha256": "e4bf2e4ad1bb57b86eaf93c1fd8338f7091b396e6279a1478f1862858bc38bb6"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/credit-cards-page.tsx",
+      "sha256": "b7ad9ad1f2842b106ca31c5e21a804cae9ec3d1cfc651b4b23edffbf3ab68a69"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/dashboard-section.tsx",
+      "sha256": "c0227242b79a60262b3a21a63a8b26031fb48f909eae44a75183d5908c07168e"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/dashboard-shell.tsx",
+      "sha256": "8f8cf1943128f1dcabeaed7dfab2f575b5eb971ebd84509ff6972b67358cd659"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/dashboard-widgets.tsx",
+      "sha256": "1178950b2015f0fba8f0940726364dccdd50d3c8a754e5a7a3a32b32f7498516"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/debit-cards-page.module.css",
+      "sha256": "c5850f27e9fff7a334d5993cc88c16f0aecb2d2e0ddcc2583e8c1914594adb99"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/debit-cards-page.tsx",
+      "sha256": "757012f633f22590783fd04a92863041d50da58cda1a5b0ff73b8165cb11f66c"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/exchange-page.module.css",
+      "sha256": "d17991cf48bfc322cb36147e211b32e4fcd06f5dcd511a66b74502e52e4621ca"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/exchange-page.tsx",
+      "sha256": "d24e3dbfed377816d742629c02f593a8ce99a7bc6f3ec2f3f13fd04e69034101"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/goals-page.module.css",
+      "sha256": "11c320c67142aefb051c78f8c47f15d701cf6971b6d28fe7739f51646e24ae94"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/goals-page.tsx",
+      "sha256": "0815f236e4ff6bfc48875ae1c908f19cea4b153b66eaf0493504f248a4529cb9"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/investment-page.module.css",
+      "sha256": "e60e2b0bf3c6ef27de65b167a9ab367e5c63c3ad11d79a954ea14374234881ee"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/investment-page.tsx",
+      "sha256": "d03b76184674f306580ae6b7626b62f4ac4d8352889f15343e112460c194e710"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/pockets-page.module.css",
+      "sha256": "8d1a3f5c0059f83f8f7d7efccf3c4c20e22e2f9b31ab64dd495bc98e7fc83ed6"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/pockets-page.tsx",
+      "sha256": "2f2b3b6bd00c4485a8c688487adc8a22131a49a95ffd93478324855ca85ce7c0"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/recipients-page.module.css",
+      "sha256": "6047f3eceef78a86f88cef58423ee8481120b153af3d118c5ba526927171d26d"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/recipients-page.tsx",
+      "sha256": "c53b18da3c0a937f47279dc8e67fa6a53f5dc176527d4c5f04e7802101faab50"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/session-gate.module.css",
+      "sha256": "75df5571c923470a754b083a49c16f1ccba7afe26fc748e7c2222ce177f1f5ff"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/session-gate.tsx",
+      "sha256": "d278bc51fb6bc0c174f9ce5f5c34c8965a2d6dc8049578edae38274530e47c16"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/settings-page.module.css",
+      "sha256": "a74ee76b5f53f47737da12b68b532f4d834fa09869550849c55366d36180bdb6"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/settings-page.tsx",
+      "sha256": "a00aa397d29f4746c01e14bb850c54347f337455c30d5dbeb015482ee630487a"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/spending-page.module.css",
+      "sha256": "1616789bf63d8f9c8692a2ca8d4eec2f41adc3179c6881fac84b95348548bde3"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/spending-page.tsx",
+      "sha256": "e7c76e544a687bbdcd7c74f81bf07ac21ad83824bf99f9da7ade7e6c67f74282"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/statement-page.module.css",
+      "sha256": "55dc19210007b705359979c77446b183b05ecd6b818a930a4e3de4f5b335c34c"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/statement-page.tsx",
+      "sha256": "0af8a872870356cb541ba3fbea0e77620eed701390a5361d03ebf90ad7913796"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/statement-panel.tsx",
+      "sha256": "8d9375427043b1d6d7fb52683c41ab354c58b7acd3dab782f3534a6e353092b1"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/transfers-page.module.css",
+      "sha256": "ff0069f74a185eeb4a4c73bc76615e3a744d6ae81260f70c003350ed2d5fe867"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/transfers-page.tsx",
+      "sha256": "bf9559d04d49e1313a5097e7455b4b1b9364aa5de878965b6e0bce24ea5e621d"
+    },
+    {
+      "path": "apps/web/src/components/exchange-board.tsx",
+      "sha256": "b1338a3e50f1f656652550f3f6cf798debb60c6da9104f31e6d736e6758fc657"
+    },
+    {
+      "path": "apps/web/src/components/language-menu.module.css",
+      "sha256": "d04931a508d2201faf8bd18d0d1a5fced951c9abb1912c6ebb0f4121ad25ca9b"
+    },
+    {
+      "path": "apps/web/src/components/language-menu.tsx",
+      "sha256": "12bed8c7513f3f7c0bfb014355d7754cdf6b1fbe3c5ef44b64bb11e4ffae9417"
+    },
+    {
+      "path": "apps/web/src/components/marketing-landing.module.css",
+      "sha256": "513c9eadbac12034e3354f3ee260c6b1b080c0c11d8f0dcd8fcd0c67f120b04c"
+    },
+    {
+      "path": "apps/web/src/components/marketing-landing.tsx",
+      "sha256": "1bb42d19a1cf1dbca1693b677d2143f2b566336a219ee9ae11d4c4db1de1dd1b"
+    },
+    {
+      "path": "apps/web/src/components/theme-toggle.tsx",
+      "sha256": "8853681a40923bb5d36282bf9b3842b717c97ed7c5c6314134c93087b2786b20"
+    },
+    {
+      "path": "apps/web/src/lib/account-page-model.ts",
+      "sha256": "8d08a36139e889e6cc86462b299858926bb6b90f59de44ffeef8d955dbfa2c5a"
+    },
+    {
+      "path": "apps/web/src/lib/account-tools-model.ts",
+      "sha256": "d1fc3b3b365ab4334787ac2d09b949b06573f39b893e2f6ba121126b4c7fa2dc"
+    },
+    {
+      "path": "apps/web/src/lib/banking-client.ts",
+      "sha256": "088cca3c5231345d6890402c90bc4900979225b52477a23f5aa532a6e4ce6fc1"
+    },
+    {
+      "path": "apps/web/src/lib/banking-model.ts",
+      "sha256": "9bf86c2f09fcbc251afb167d7061513750aff4350a9f0522418786a39f6b5509"
+    },
+    {
+      "path": "apps/web/src/lib/benefit-model.ts",
+      "sha256": "ed99730f8df7d5c7ece3d6708bd48385022ec2be3981fbd7c167128da48c0ffe"
+    },
+    {
+      "path": "apps/web/src/lib/credit-card-demo.ts",
+      "sha256": "0c24fa76389b135aca053d3948e7067a5f4f8a1769da9d7653473c18a27e0ab4"
+    },
+    {
+      "path": "apps/web/src/lib/customer-access.ts",
+      "sha256": "311b5402d67c602df1bb4ec274fc2ed98ae303bfefc47290418d76a321233e47"
+    },
+    {
+      "path": "apps/web/src/lib/dashboard-demo-state.ts",
+      "sha256": "8028c7f5b83e76d73c15407a2753f466b38212297046a71cec4e3ae6d37a9ef6"
+    },
+    {
+      "path": "apps/web/src/lib/dashboard-interaction-model.ts",
+      "sha256": "aaec74e79d7785d20239a193a31dc5eff8a57e6ed675b42def2ae7ec0afb5581"
+    },
+    {
+      "path": "apps/web/src/lib/dashboard-navigation.ts",
+      "sha256": "b29180cb5d19bb0019732b38ed9a7269004a9e494af69faddf756f4e6f5f2047"
+    },
+    {
+      "path": "apps/web/src/lib/debit-card-demo.ts",
+      "sha256": "b838c029967f44d7d5a1208831b2a931b0665254e94e53229f29fb5c6e0e5b27"
+    },
+    {
+      "path": "apps/web/src/lib/demo-history.ts",
+      "sha256": "dee4fd3fd696b15890840962531287fee1af70676da3b89c968b213e8f6279aa"
+    },
+    {
+      "path": "apps/web/src/lib/exchange-model.ts",
+      "sha256": "25bd02a6e5f99744de7f0a3189971c2c5cc87256342e9dde1930387571ebea4c"
+    },
+    {
+      "path": "apps/web/src/lib/fx-model.ts",
+      "sha256": "cacb4251771014bdf6762254c67317f8fb4b738d34f5287ce48d8633025a8a3d"
+    },
+    {
+      "path": "apps/web/src/lib/goal-model.ts",
+      "sha256": "3e189a9b19e4c569cb88ec1b027e886cd2c3021eb7e4b9f7248f652fa279b1dc"
+    },
+    {
+      "path": "apps/web/src/lib/i18n/catalog.ts",
+      "sha256": "561a3d34c72b55d9937beec50a33c18b1d39dbe488427e61665df7e1f3df853e"
+    },
+    {
+      "path": "apps/web/src/lib/i18n/locale.ts",
+      "sha256": "bcd76954440c0ec37c2b26ed5599370aec9fa070a2dff23514561307430e673b"
+    },
+    {
+      "path": "apps/web/src/lib/i18n/provider.tsx",
+      "sha256": "c8c25754bbe72370256596e9eb2ee0cbccf803fab656d70097ed23029a2e8958"
+    },
+    {
+      "path": "apps/web/src/lib/investment-model.ts",
+      "sha256": "7277573b19a117c4c05897eae5229cb2397ef07361bafab58f81373b01d7d8e2"
+    },
+    {
+      "path": "apps/web/src/lib/pocket-client.ts",
+      "sha256": "0f4698bd6d38387ccc242185c2c26b6c78c9dfe0924c82c5e916e32528638815"
+    },
+    {
+      "path": "apps/web/src/lib/pocket-model.ts",
+      "sha256": "c39eeae84ba552f61fbe63424e589d9849616681d52735f402d63078a94e678a"
+    },
+    {
+      "path": "apps/web/src/lib/recipient-client.ts",
+      "sha256": "49d3d5a573affe95fc9c24ccee316ef9d8195378832afea0b8974d818b2f96c6"
+    },
+    {
+      "path": "apps/web/src/lib/recipient-model.ts",
+      "sha256": "c0d80c805d2d72d53660b0674a7e075bdf1807fd70966ee32fd20608cccba9be"
+    },
+    {
+      "path": "apps/web/src/lib/security-policy.ts",
+      "sha256": "99edcc67bfb33d3f73fec356ace145b63e3709bd8192268421a7b624286187ba"
+    },
+    {
+      "path": "apps/web/src/lib/services-model.ts",
+      "sha256": "5e828898802904996022c3216d9c306d0f964795fe4af1a1587089e305bcae15"
+    },
+    {
+      "path": "apps/web/src/lib/settings-model.ts",
+      "sha256": "4957f72bb6a8cc47277be8c2497a18d391b86387d6b70d4b3f146d5e50e1d8ce"
+    },
+    {
+      "path": "apps/web/src/lib/spending-export.ts",
+      "sha256": "d317ec43ba4375bfe1a29eea6b3b5ae6290c1d44e18bb9e3559fa3fd1b0a75fb"
+    },
+    {
+      "path": "apps/web/src/lib/spending-model.ts",
+      "sha256": "5a305e52e5e3fb5ef0526a03cd4e9e24236233e05bced15a32641dc2af609b1b"
+    },
+    {
+      "path": "apps/web/src/lib/statement-export.ts",
+      "sha256": "75b095432a7c819c1e64ce0413faf609224d20c7e046f1fed8bc807345f4cd32"
+    },
+    {
+      "path": "apps/web/src/lib/statement-model.ts",
+      "sha256": "a058ae2daf13105767182f82e55f0a4fd11fb57093bb0fd785054bc12b3483ed"
+    },
+    {
+      "path": "apps/web/src/lib/transfer-pending.ts",
+      "sha256": "ff74b920c9611677ce2813df09722612201efc80fc7783c48c3ee236f43e36bb"
+    },
+    {
+      "path": "apps/web/src/proxy.ts",
+      "sha256": "44b9e66fd3ef7aaecdc1f1262324d04c77b79c796e370b334a02add0312b7832"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "ca3bcfd243d6ef57483dfe888e3f3f7202f355084ce296497ea09f4ba2b2c138",
+      "nextManaged": true
+    },
+    {
+      "path": "docs/OBSERVABILITY-04.04.md",
+      "sha256": "624c8f23d8bca6b47dec36c7c7800d33ae1a51bce5b58f765f5984d817b9b6be"
+    },
+    {
+      "path": "docs/PERFORMANCE-04.03.md",
+      "sha256": "13c1e0fac02d4a8692331973ea1ee42d97321aee6482d31027ddbe6d3deadc72"
+    },
+    {
+      "path": "infra/cloud/README.md",
+      "sha256": "04fa2e62a047a9aba489138e1c55b4798d2f12b693d4132e908658c52fec5884"
+    },
+    {
+      "path": "infra/cloud/supabase-bootstrap.sql",
+      "sha256": "21dce30747c2137db709ddbd3ef2cf2913782e02c16502c5daf9c82b6fab6d03"
+    },
+    {
+      "path": "infra/compose.yml",
+      "sha256": "fc27390e1d77a4b08e658908455564a91b5dd667211cea7c3ce74492d95a6611"
+    },
+    {
+      "path": "infra/devops/README.md",
+      "sha256": "b613366f34b7cdb9412a5fd1c91b34f8b5eafc733784358a9826dbfb3d964a1e"
+    },
+    {
+      "path": "infra/devops/compose.yml",
+      "sha256": "1c67edef8d2644fc9322a55cd210dc171032a6e17e66a217365b274381547207"
+    },
+    {
+      "path": "infra/devops/postgres-image/.dockerignore",
+      "sha256": "16150e43ce98c333f93ad82a4991269a89bdd5596c427b4f5066ad266d6f871d"
+    },
+    {
+      "path": "infra/devops/postgres-image/Dockerfile",
+      "sha256": "28b7f73988ba6557800b3b66f394072ac8ad17800275781dba2c639e342cca8d"
+    },
+    {
+      "path": "infra/devops/postgres-init.sh",
+      "sha256": "58da7bc73237589971a8210462d79fc800c98ed083a58dcae94ec739eaf72c8d"
+    },
+    {
+      "path": "infra/monitoring/alerts.test.yml",
+      "sha256": "3e211fa8b17895b7a7039459da7fa66a40ce7ca0bbedf90ddc91f8be3f90c0f2"
+    },
+    {
+      "path": "infra/monitoring/alerts.yml",
+      "sha256": "5b511cf0d0b1f7a0a191c3a62f05f4a77b2cb0e2dfab1a7ca161f87db60fcf6e"
+    },
+    {
+      "path": "infra/monitoring/compose.yml",
+      "sha256": "79b6907c6ab108d1334bdbba2683cbd66759d1ea9ae4b778afd037c367d28c03"
+    },
+    {
+      "path": "infra/monitoring/grafana/dashboards/wjbank-operations.json",
+      "sha256": "f403cc0f6466deca2f2da17bbca43255d38f619a2989c3a9086e6c933a5c9545"
+    },
+    {
+      "path": "infra/monitoring/grafana/provisioning/dashboards/wjbank.yml",
+      "sha256": "ee82dc93411b491a919a5239ed41a35c49216444584a822d9606169cd128bb8e"
+    },
+    {
+      "path": "infra/monitoring/grafana/provisioning/datasources/prometheus.yml",
+      "sha256": "67153202adfeac20fd7478ba797e143b522ec6fbb2a06f1b600518ee4b5096f5"
+    },
+    {
+      "path": "infra/monitoring/prometheus.yml",
+      "sha256": "b4546052a2002fa23f3772e9513c27c9496cb54f685dc787dc0abd1fcd3c367e"
+    },
+    {
+      "path": "infra/postgres/init/01-roles.sh",
+      "sha256": "bf1763dfce09bc28869797b5b60252d788f67f04a185c13d54633d84a834793a"
+    },
+    {
+      "path": "infra/recovery/README.md",
+      "sha256": "cd90e9f86ea711b31fe3bd98c5b89e315eeae0cfc1784d22132e50ea557df62c"
+    },
+    {
+      "path": "scripts/check-ledger.ps1",
+      "sha256": "df398e0dce02c94f9e61faff2e697acc7a85d628ecc23361351e9a7a02bd3699"
+    },
+    {
+      "path": "scripts/check-ledger.sh",
+      "sha256": "73a58d5cbdf1f019cd01138477fcc1322f9813baf60424cd8e16a5a925f5b89b"
+    },
+    {
+      "path": "scripts/wjbank-account-ui-check.cjs",
+      "sha256": "fa456b618b39298aa8d6eeed132dd23cb6f84012dcb946973b2d6a59eebc5577"
+    },
+    {
+      "path": "scripts/wjbank-accounts-check.cjs",
+      "sha256": "33a7baf0ab2e16b914a161bfab119ba1b9e493f00b3191ee9ea1bbdf13bf5f73"
+    },
+    {
+      "path": "scripts/wjbank-benefits-check.cjs",
+      "sha256": "60b87ad9c20be6ccfeb324c3d5ecfd9edeb3b6bfbccd8fcd02a8a90e37a72de5"
+    },
+    {
+      "path": "scripts/wjbank-benefits-ui-check.cjs",
+      "sha256": "9ef2fd49b26b3723531a235f81200ecd6fda48d41984be20204d03113281ff71"
+    },
+    {
+      "path": "scripts/wjbank-cloud-check.cjs",
+      "sha256": "43f1f0b316daedc3e34487716b4c84c35a6d837c7c80b7cfd43ee5fcefed69a5"
+    },
+    {
+      "path": "scripts/wjbank-credit-ui-check.cjs",
+      "sha256": "3572bf86983a571ac156d0f60dd46dd27a35c98095d4604f4c0d8e2cc9ecc883"
+    },
+    {
+      "path": "scripts/wjbank-db.cjs",
+      "sha256": "84c28f9eda2be82883f248e8305dda8393f8f983f5a95e7850b793437895af5c"
+    },
+    {
+      "path": "scripts/wjbank-debit-ui-check.cjs",
+      "sha256": "846fecb7aa8ff9ca5e803d98e2af062dcafe6b118e5b5461ee0ed167b116f4ae"
+    },
+    {
+      "path": "scripts/wjbank-devops.cjs",
+      "sha256": "2530f322ad43897f02b52c6107674c3587b3e01851b71bebf7bb983e2552bf09"
+    },
+    {
+      "path": "scripts/wjbank-exchange-check.cjs",
+      "sha256": "c87417f6220e9e8b4b9841320bdc7b43726b3e090490907658bbd60c5b448d24"
+    },
+    {
+      "path": "scripts/wjbank-exchange-ui-check.cjs",
+      "sha256": "34ede3faba9fc1bf1e75a440aab24b762495e771aca5fd9952eee56485413427"
+    },
+    {
+      "path": "scripts/wjbank-funding-check.cjs",
+      "sha256": "4db7eb6d7ab88c4b9b2329869ef2a661a4140fbcb9541978c16d5089ccdb82a8"
+    },
+    {
+      "path": "scripts/wjbank-goals-check.cjs",
+      "sha256": "05229fa50ad55d0f44cc822d62f244e164edc46853d0371e00c5a63a317bcdcb"
+    },
+    {
+      "path": "scripts/wjbank-goals-ui-check.cjs",
+      "sha256": "5ff59671184371877a0c25118d6f7c201bcae0550ecebc64048862bb612a4fc5"
+    },
+    {
+      "path": "scripts/wjbank-homologation-flow.cjs",
+      "sha256": "edc9664fff045c0e157ca6404be80ec9895a2d1612c3845130c3b92e674515f9"
+    },
+    {
+      "path": "scripts/wjbank-homologation-target.cjs",
+      "sha256": "8e9b4ee7d3e21361759a50cf324712b611e8f2caf8b68251387fe514fa0ffcd5"
+    },
+    {
+      "path": "scripts/wjbank-homologation.cjs",
+      "sha256": "c0828a5ea8a62378f56eed85a0944f8b6ee9688f1003367e8b1e49fa85ca6c91"
+    },
+    {
+      "path": "scripts/wjbank-identity-check.cjs",
+      "sha256": "5370d29a870d322cbcceb9c37f03df46ce1cf0be9f64c434086c99ab89d6bba8"
+    },
+    {
+      "path": "scripts/wjbank-investments-check.cjs",
+      "sha256": "fda17070e48c537ea05540e150eaac7492f771f1775a242d554403e138c7087a"
+    },
+    {
+      "path": "scripts/wjbank-investments-ui-check.cjs",
+      "sha256": "947832c1f2c77ceee168b4a82771595fa5383f3d0d7b593ebac44137964de345"
+    },
+    {
+      "path": "scripts/wjbank-landing-check.cjs",
+      "sha256": "987e86f46aa6d16b3904705238c59e391285626fa1535416f15f55541f2297f3"
+    },
+    {
+      "path": "scripts/wjbank-monitoring.cjs",
+      "sha256": "7adeaafd3bea02fb5101ca2bbe8f53631f3d8e805e7b8bce2f9ddc102a7a52f8"
+    },
+    {
+      "path": "scripts/wjbank-navigation-check.cjs",
+      "sha256": "f049cae84f3f1e0e946e621560f5c635879684f521ab69732d442a3402d24a89"
+    },
+    {
+      "path": "scripts/wjbank-performance-check.cjs",
+      "sha256": "63beb23e2acafcbb23d2d45d019a27d3e7ea0706ace8b2efc5d08222ac7bbcf0"
+    },
+    {
+      "path": "scripts/wjbank-pockets-check.cjs",
+      "sha256": "c99daba825473f6228baa069d10e1c863e8f5684beb3176ee740316c0343b35d"
+    },
+    {
+      "path": "scripts/wjbank-pockets-ui-check.cjs",
+      "sha256": "a09145e141604919f35798853aaa232eb2a1bedbdc063c93361ca4a2d8bf5cf5"
+    },
+    {
+      "path": "scripts/wjbank-recipient-ui-check.cjs",
+      "sha256": "98363206ab3ef4d9fdd272153eb8a6e0c2673cd2d931a808b5a007230b0abe6e"
+    },
+    {
+      "path": "scripts/wjbank-recipients-check.cjs",
+      "sha256": "0a7a2e705fb3934bed09a6639ce988e452b637aee74b07874247d80bd1b50817"
+    },
+    {
+      "path": "scripts/wjbank-recovery-archive.cjs",
+      "sha256": "b761dbc83863e062f05ff89ddaa160859ec85f7a1cbc0e266ee72a887f108732"
+    },
+    {
+      "path": "scripts/wjbank-recovery.cjs",
+      "sha256": "f5b0095aaf78f12f54b9d761f40dba5cbe449b91dbb8d68dad3d8d7cfd558d51"
+    },
+    {
+      "path": "scripts/wjbank-registered-check.cjs",
+      "sha256": "af95faa8736e21aa79ec305aba718484c92673c7bfd0d84d8ac4c45c031c2631"
+    },
+    {
+      "path": "scripts/wjbank-security-check.cjs",
+      "sha256": "0704838828fc311b13d0e46168da1fffe52020f8672763acebef5b70869dfb86"
+    },
+    {
+      "path": "scripts/wjbank-settings-check.cjs",
+      "sha256": "a72c35a6f709a05f20d7f8ad1e40c7fd3927c73b827bd67c444012dfc4768183"
+    },
+    {
+      "path": "scripts/wjbank-settings-ui-check.cjs",
+      "sha256": "d8880d18289941b1f296946da34b44ad02cb231fe00a0cdf76fbfb06744f08cf"
+    },
+    {
+      "path": "scripts/wjbank-spending-check.cjs",
+      "sha256": "3a42913a285460480b92931c02b19907c8852fb31ae85ffbd3fcabec9507ccf4"
+    },
+    {
+      "path": "scripts/wjbank-spending-ui-check.cjs",
+      "sha256": "1401da70e222d5da0f4ca782c595f556d8cb9d678a77a5d0acbb294b919086fd"
+    },
+    {
+      "path": "scripts/wjbank-statement-check.cjs",
+      "sha256": "43ce41f0b4f51258e4bc8f129c5682bfb5b790043d947293e4ba857faa9735c2"
+    },
+    {
+      "path": "scripts/wjbank-statement-ui-check.cjs",
+      "sha256": "425d6c6a6e47a0727d8906b112908c522fa6d3bedf46a639855ea90ec288bb0f"
+    },
+    {
+      "path": "scripts/wjbank-transfer-ui-check.cjs",
+      "sha256": "7bc78f666629b4a684951533c8346d33f0a218f0a51e5f49a6137e7df9e7099a"
+    },
+    {
+      "path": "scripts/wjbank-transfers-check.cjs",
+      "sha256": "5daa90c2f953d8b613754d40a3895a16bbdfbdde0bbf3c5afe095537b8595260"
+    },
+    {
+      "path": "scripts/wjbank-web-check.cjs",
+      "sha256": "fff307d469c049828aac708de34047afea35fcead50609d189dd32b2962867a7"
+    },
+    {
+      "path": "services/banking-core/.dockerignore",
+      "sha256": "b073f5181c9de727ee8102d4f096abc4ca8dc5a2024b6be182ba6f76513e464d"
+    },
+    {
+      "path": "services/banking-core/Dockerfile",
+      "sha256": "70b319ba12b7c142ca003fe25021b012a9298362cee869d9b1614a623d19c6e9"
+    },
+    {
+      "path": "services/banking-core/container-entrypoint.sh",
+      "sha256": "7777ee6f8b56eb0ef8b7ed1b50ea26bf783db9405b24351e6bd14f73e2db1d84"
+    },
+    {
+      "path": "services/banking-core/pom.xml",
+      "sha256": "4d445ebab75297f00a235c0eb6c4b3a8f046297db2a24c19bf1434928b78ef53"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/BankingCoreApplication.java",
+      "sha256": "411459264301ce9b5272cda0dea577da64b2c4aa32cc4b07f34134a192e1a264"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/accounts/PrimaryAccountController.java",
+      "sha256": "8c41e2a8f7ed9396a736c282cc367bb88fe3b489e8f6587195a1c671a65578c5"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/accounts/PrimaryAccountService.java",
+      "sha256": "1d8d55822f4cb70f41323950dc3db281f5c85fd2aa9076e2019e8cd01e570d4c"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/benefits/BenefitController.java",
+      "sha256": "e7e0e53eda188bc04d24b53f3a56bd97fc41a9c2e16e54ad49d556281afc8c63"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/benefits/BenefitPolicy.java",
+      "sha256": "a94e8cf9076fb007d306c12826d52e0364656e8040f15fed373f72cddbbeb911"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/benefits/BenefitService.java",
+      "sha256": "451d276f55c9ade9b2c7d988852bcd201d67b8725de43f4f7a408cb726092b52"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/cloud/CloudBankingCoreApplication.java",
+      "sha256": "edc7ee9873668bdeecb4e6c35b931622b4bac685471bba6b03b7b36572ed4e0a"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/cloud/CloudEnvironment.java",
+      "sha256": "0410b630bc3be9cc9a047ab35b9e9be25c87028ed5643bbdc520669efc45db3c"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/cloud/CloudMigrateDatabase.java",
+      "sha256": "232422dcc28cc3ad63f1a7dd9563d73df37b4d35ae9ca6a9a68fbe81caa81479"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/ApiRequestExceptionAdvice.java",
+      "sha256": "5f92ea48b5fe9a00017e70dd294edc260ac3bf9fab03a832a3bc7670f9b3fb0e"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/BankingMetricsFilter.java",
+      "sha256": "7ca9a436c70c8a3a3313d71288da9a0968c2c0b3c5e918cea2c1695ad4e0ac25"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/BankingSecurityConfiguration.java",
+      "sha256": "1de8036134069f06bb4b0517b190d9e8a19cd4c15c0cb21f4b9619ef3e46aaba"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/CloudGatewayFilter.java",
+      "sha256": "8b7803cde3f47a66555f3a287ce4bd7d01a335949ae8dba2e2c9e2c47c9db011"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/MonitoringAccess.java",
+      "sha256": "c0082c09edecb2cc4b900a4a399d13881f133ff3b5c5c0f3b647aad3a7ba3c4d"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/RequestBoundaryFilter.java",
+      "sha256": "6facf454d1f540e032001597a71d80cb44e02636378a50b56f28c3176fb51f01"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/RequestBoundaryPolicy.java",
+      "sha256": "3e666fcaacf1a1eed87f04b3914ff1cae5c0a676b6e0e42e832c0e53ca6bce2b"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/configuration/StrictJsonBoundary.java",
+      "sha256": "b04e20db9edc713c319fd59f42c179f30541599c0a402893ec49a63dfaad0113"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/dashboard/DashboardController.java",
+      "sha256": "4f8a9af3d1fb7c0a3cb900bfc4ea1dd37ed0aa7856405083b9df4273908993b8"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/dashboard/DashboardService.java",
+      "sha256": "26f8c075d84f7ebcda90cc1de36871d750df195c615e4a0d4758ed1432b59aff"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/exchange/EcbRates.java",
+      "sha256": "0b24c343ba4e220d13fbcd173f79688d0ce5187cc14587e4d119105ab5353a39"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/exchange/ExchangeController.java",
+      "sha256": "884728d0ed0a6521439e2e64966fdb3c83f56a09fd0e5f6771530b41fccef9b1"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/exchange/ExchangeMarket.java",
+      "sha256": "aa38e5b894ee269e617a34678a8d41870c8280892170b54fec197a84be3ca92b"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/exchange/ExchangeService.java",
+      "sha256": "b4e320eae9f5de66f4f4dfb61204cb5abcf066bde99b4e11c60bd77cc2484f5d"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/funding/SimulationFundingController.java",
+      "sha256": "e8ff33f8e8373b8f995a5510954be280fafac36b6ec4531901cbd6048abce4eb"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/funding/SimulationFundingService.java",
+      "sha256": "d98db86adb032248c546cc77b762ac865b189461f565dcbd9f6bb11ca8c344ad"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/goals/GoalController.java",
+      "sha256": "edf19e4ce488946ce9c4176feaf6dd6594dca6346926a42a170e4946483ab708"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/goals/GoalService.java",
+      "sha256": "a8676ac5deb652fddcf427b2dd24ed05009b473788524ae78977f5140932bcde"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/AuthSecurityService.java",
+      "sha256": "6a467659c3f04f80e66c679cfcd690ffbca948d8c58e65b376723f5ec3a89208"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/BankingSessionManager.java",
+      "sha256": "0a4e02d21da8d180047a693af4e89cb9de3976681dea02fd7f7ebe204cff709f"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/CredentialEpochFilter.java",
+      "sha256": "95fa62c72c0a88bb033d6b5f0ac3707887fe2b63d90fa94f9582deae3006de59"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/CredentialsPolicy.java",
+      "sha256": "140a2249ea4c5515e8c4630b3da3589d3d85bca5ed46cef01cd010ec2e3a32e1"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/DemoIdentity.java",
+      "sha256": "4f44f4386c433613bd1a3fbdfc1dedf87ad26bf9e11cc2bd02030b69362bc640"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/DemoIdentityController.java",
+      "sha256": "8859f7f255452448276ba033b697137c71628449d9b03684eb6befa1ffc1c385"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/DemoIdentityService.java",
+      "sha256": "de8024955f3df162140fd5679271266895248080248c518e13a13c971586344b"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/IdentityPrincipal.java",
+      "sha256": "1e339a6137245058fd16e677517226c1568e6930e35edbd6de98064f4e0dca20"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/LocalIdentityRateLimiter.java",
+      "sha256": "bd9b8fa55e1362c3f1ca0231f5a3d10851bda36bf62987efb5c2a755c229e198"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/RegisteredIdentity.java",
+      "sha256": "4da80aa54dfc1e63e2bdee1e97403ea5c3bf02379d916797cd80319e02cc3d91"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/identity/RegisteredIdentityService.java",
+      "sha256": "6fa225e60f566531316fee9e55268b1617722a00cbed384c69e23d5dc65334b9"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/infrastructure/MigrateDatabase.java",
+      "sha256": "ea60a08baf6b458217c7c9f1194be3274f75e9b2ecb2e027649e6455174fd9cc"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/investments/InvestmentController.java",
+      "sha256": "9383ef7a63420a990f3786f63825955772752c55e8e6dd9a5c449b1f4a1cb8e6"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/investments/InvestmentPolicy.java",
+      "sha256": "e03547f481e2fc9f9b064f3d8bcc27347ab59b7b858e8646f166e29aa7f8681e"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/investments/InvestmentService.java",
+      "sha256": "6b19b4f05b23ece1335588ce65b03556b360efea5ca870196fdd12e21c83f883"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/ledger/EuroAmount.java",
+      "sha256": "26c26993cd45380a294a0d37579e90e9e4a315ccc7d2a2eedf060309d67b23db"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/ledger/JournalEntry.java",
+      "sha256": "78234178fd31fd3215660e246029360aa0d66abb4d216b413feb43526cd24ff9"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/ledger/Posting.java",
+      "sha256": "49740170ba331416d96aa3ea3ee366e0fef911a4f1486c067bf61a50e9d80045"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/ledger/PostingSide.java",
+      "sha256": "3f9de2634e28d55e38cebaf20e1b67017279779189e0add1709012dbdff72ddc"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/pockets/PocketController.java",
+      "sha256": "a17c3bf4674ef532a60fed9dd0701da8c3a3361a05f1f3ee04c33d87841b2d4c"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/pockets/PocketPolicy.java",
+      "sha256": "3b364d5e9c7649b36be06e70114939f99c539423f6495b73bedec9af219015da"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/pockets/PocketScheduler.java",
+      "sha256": "52060577f092f2e4e64edb91fea16924035eb7deb8eb7b1607ab1d0c4c09e034"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/pockets/PocketService.java",
+      "sha256": "7b1912e38baf821f63cb31da1d4e3b0397737900223eae745a9a0c541e183fe7"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/recipients/RecipientController.java",
+      "sha256": "f6e482b6b9d37d0c022993b971661de8b882fa21465315e7063d7b0b88f9dd94"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/recipients/RecipientPolicy.java",
+      "sha256": "4df59790613fce288784e9ca67dd07d63c00be615db1fcd7d7431346d453a03a"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/recipients/RecipientService.java",
+      "sha256": "5d706f998c88b32fdea06b2718c83a5472a93323c04e4d7a2fe3364b72034a15"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/settings/SettingsController.java",
+      "sha256": "8fe2bfe4ff2ffeb2c74bf217f337acd56ce4b256a01e4b7a8b665a41a67ebd66"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/settings/SettingsPolicy.java",
+      "sha256": "2a364c2d5de8f2f3f9f552061e4b28ccc5ebd9244ef14b72afc017521650f3f7"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/settings/SettingsService.java",
+      "sha256": "8d1b066ed45cfca907faccfd62905d5388f5f35d8665e6f43005a4aca7146f6f"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/spending/SpendingController.java",
+      "sha256": "3edb21dcad47a0e56a6ddabe3f8d796261f5044c74f429df7b8777f54a8afaa2"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/spending/SpendingService.java",
+      "sha256": "d33e744039abe8bbc653e517ce2212b3ea2519558b2d7296698bee2114f9da3e"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/statement/StatementController.java",
+      "sha256": "08d92569b946a903e0b9096fe3fac25df2fb8ca3a33f81632298b3c7b86f5ba7"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/statement/StatementPolicy.java",
+      "sha256": "c27f3697c315b6590385e38f9974d73c0656534354c89633c49d25ad23bbd5c3"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/statement/StatementService.java",
+      "sha256": "9584bef7c86d79eb206fe843487b720b6f9688e4e0fd3f48b71f51752f33aa2e"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/transfers/TransferController.java",
+      "sha256": "08ae0799031d93233a4addf2449ed9aac04c937f0bd65b7e42665297e87cfabe"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/transfers/TransferPolicy.java",
+      "sha256": "20e57f65f194f2b93d8d70c7843f36865c83d0e5c4d0b8eed67383d44455ee67"
+    },
+    {
+      "path": "services/banking-core/src/main/java/eu/wjbank/core/transfers/TransferService.java",
+      "sha256": "9f03130e8425938e7b095698a855c9c1cd17b1f3d82b2a561d791f3a71a4be45"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/application-cloud.properties",
+      "sha256": "08d69faad4fcc69154bceb3d4ecd02b41de1661d8c5999b9b9e45e7f4275a959"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/application-local.properties",
+      "sha256": "db974f301121e1c49734f44098b7b20e86bab186df9d210ef2e5b8f2c9f8de4b"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/application-monitoring.properties",
+      "sha256": "0ae9bcd8242234264216a552962e4995ed3720c37ce999e7b79e521fe153dd50"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/application.properties",
+      "sha256": "ede46e86b1ae6e1799ed430e4dc7bce8db428a33293ba1574a51d397de8a4c7d"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V10__statement_query.sql",
+      "sha256": "c211896f6980f901b4a04cde8aad6726a6666abc4bbd6bd5e20118b6e8b9b553"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V11__pockets.sql",
+      "sha256": "ed476a464fe170d9494fe63886e328729473ecd0b7a847a97209b475762e2df2"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V12__savings_goals.sql",
+      "sha256": "c8e9cb53d15ef9e83ca70822d93a4376899b2f84af8fb7407da64b0cfcc7d28c"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V13__spending.sql",
+      "sha256": "ff951a371dd2038db3ddb1ae1c083cdfce50a1d7e2d1d480d3f8319dfd2d8fba"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V14__exchange.sql",
+      "sha256": "f07b7ad961f27dcaff0711938af179f48c5ff3442e3ba72728378324b7d16b2c"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V15__investments.sql",
+      "sha256": "fdb3daa95b705980d394d4bda04e3133c87df59372f725f766ccfe006f011473"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V16__benefits.sql",
+      "sha256": "5d8ac4ef7ec0740ec0907069c397bbebb15d9644fc0845170a5ceb3a13523851"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V17__customer_settings.sql",
+      "sha256": "a0b2dea15c68be1d2b13c525e9f3d13541e21d9d14913ebebafac8c4948cde21"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V18__security_hardening.sql",
+      "sha256": "b845c7a55479c8af8fc6047acd4608a82a56d28690d1bda36fed663abc2d8e72"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V1__banking_scope_and_accounts.sql",
+      "sha256": "39e0ae136d30be90a8d79523087f4ea91b1dd2721a28fce392cba7dd07299333"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V2__immutable_journal.sql",
+      "sha256": "ab46e6e785da9b144917352e87b8d4e3bbe06cfbe2e079fef15b586355c083fe"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V3__revalidate_journal_on_postings.sql",
+      "sha256": "1143dd29f36d08b7a04b64ba39dd40139f607ae026b5c30887dd221d88e4cad4"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V4__isolated_demo_identity.sql",
+      "sha256": "8003178082dccbf65a45a9fd2f587beab0ddd2580ab22671ba73dfea371b2353"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V5__registered_identity.sql",
+      "sha256": "cd94435b17c206fd4341b1b05a148efc9956885bc57d9c3ee3d05ee455cb6d67"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V6__primary_account.sql",
+      "sha256": "204148b678976527ce3ff1c19327aeadc39da6e96b8d31f3e0340076106889ca"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V7__internal_transfers.sql",
+      "sha256": "bd821b2e95f862051b9a1101d7e915e7c8330e2cdf32eec03697764a0f82c4c8"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V8__simulation_funding.sql",
+      "sha256": "ca97d6644cc56e47b4590e1979c19026c952d1fed9bdc4009816f660c0c45842"
+    },
+    {
+      "path": "services/banking-core/src/main/resources/db/migration/V9__recipient_directory.sql",
+      "sha256": "03666f80a9bec9e7ec25070105117c42c8c181c726ccf8ad21ed4bda58af56d1"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/benefits/BenefitPolicyTest.java",
+      "sha256": "a7cacf4a73b4c52fe23dd869227fe3378e1db4e6d3d720d76778a81a67a33689"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/configuration/CloudGatewayPolicyTest.java",
+      "sha256": "d5ef098936c3a37f557e7698500d2c0904d36dc52dc053dfb366faad7cf5bfbd"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/configuration/MonitoringPolicyTest.java",
+      "sha256": "ec52b8bf0b3323cbe7159d34cf2dfc7e4294458f042927c68126f514439b4b55"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/configuration/RequestBoundaryPolicyTest.java",
+      "sha256": "466a5487e7940665064e1cb4b9b38a1e5a6b1a7887783e5a7f7a72ee589b4e3a"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/configuration/StrictJsonBoundaryTest.java",
+      "sha256": "5cfb5eaef87ee4f479d466a4ee6f201cf85271e154ffd2fa6ddac9592de27797"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/exchange/EcbRatesTest.java",
+      "sha256": "377632028ad8c632fff77ae8855da15857720b5d07cbc5b3bdb3b318cc4e6474"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/identity/CredentialsPolicyTest.java",
+      "sha256": "32d62573da11f3ca8176356451018a0153e8215c691b121216f0ed803d981bb1"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/identity/DemoIdentityTest.java",
+      "sha256": "684f0fc57ba9df7f143d8bb6eb1581dc144e4dbf8e2b87f089d163a3c88d4c06"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/investments/InvestmentPolicyTest.java",
+      "sha256": "b3c430b9d023df89682470061adb80e54a512f5cbff248621b1a027092a00089"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/ledger/LedgerContractChecks.java",
+      "sha256": "0c605afcfa39421982579f62c3514c6c847036151c29ba9a9af15c0a3cfdb8f0"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/ledger/LedgerContractTest.java",
+      "sha256": "1fba88cce7306520e98f19ebeb90c1f6fa5db3b119866e933f2680973d83b234"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/pockets/PocketPolicyTest.java",
+      "sha256": "9adc923a6417004cf4cd50d4bffeae889705cc6036a54d2a9f98c270719dacc1"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/recipients/RecipientPolicyTest.java",
+      "sha256": "0097fd903c1c5a9f1e78a36a6fa4c9757104846ae5370a1cd33796be7aeb43fb"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/settings/SettingsPolicyTest.java",
+      "sha256": "ac9a0d8a05475a44ca71e1c89b2d5edfcd7e21d5bad0449f69627ca6a2ac6517"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/statement/StatementPolicyTest.java",
+      "sha256": "99a3b406269cba1a252437d812b059435f0d0166098777a99106c9657576e10f"
+    },
+    {
+      "path": "services/banking-core/src/test/java/eu/wjbank/core/transfers/TransferPolicyTest.java",
+      "sha256": "8c422676035db571f703c31ee8721fb210890c0b5e05cb5c5ded84538c2b6705"
+    }
+  ]
+}

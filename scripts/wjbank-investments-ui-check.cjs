@@ -1,0 +1,40 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const root=path.resolve(__dirname,".."),src=path.join(root,"apps","web","src"),lib=path.join(src,"lib");
+const load=file=>import(pathToFileURL(path.join(lib,file)).href);
+const scope="11111111-1111-1111-1111-111111111111",other="22222222-2222-2222-2222-222222222222",id="33333333-3333-3333-3333-333333333333";
+async function main(){
+ const m=await load("investment-model.ts");
+ const day="2026-12-21",history=Array.from({length:90},(_,i)=>({day:new Date(Date.parse(day)-(89-i)*86400000).toISOString().slice(0,10),minor:"1200"}));
+ const assets=m.ASSETS.map((code,i)=>({code,category:i===0?"ETF":"BOND",risk:3,priceMinor:"1200",previousMinor:"1200",units:i===0?3:0,basisMinor:i===0?"3001":"0",valueMinor:i===0?"3600":"0",realizedMinor:"0",history}));
+ const order={key:id,code:assets[0].code,side:"BUY",units:2,quoteDay:day,priceMinor:"1000"};
+ const trade={...order,id,journalId:other,grossMinor:"2000",basisDeltaMinor:"2000",realizedMinor:"0",recordedAt:day+"T12:00:00Z",simulated:true,replayed:false};
+ const trade2={...trade,key:"44444444-4444-4444-4444-444444444444",id:"55555555-5555-5555-5555-555555555555",journalId:"66666666-6666-6666-6666-666666666666",units:1,priceMinor:"1001",grossMinor:"1001",basisDeltaMinor:"1001"};
+ const p={scopeId:scope,currency:"EUR",simulated:true,quoteDay:day,accountStatus:"ACTIVE",availableMinor:"10000",valueMinor:"3600",basisMinor:"3001",unrealizedMinor:"599",realizedMinor:"0",totalTrades:2,assets,history:[{day,minor:"3600"}],trades:[trade2,trade]};
+ assert.deepEqual(m.decodePortfolio(p,scope),p);
+ for(const bad of [{...p,scopeId:other},{...p,basisMinor:"3000"},{...p,valueMinor:"3601"},{...p,assets:[...assets.slice(1),assets[1]]},{...p,history:[{day,minor:"3601"}]},{...p,trades:[trade2,{...trade,grossMinor:"2001"}]}])assert.throws(()=>m.decodePortfolio(bad,scope));
+ assert.deepEqual(m.orderPreview(p,assets[0],"BUY","2"),{units:2,grossMinor:"2400",cashAfterMinor:"7600",realizedMinor:"0"});
+ assert.deepEqual(m.orderPreview(p,assets[0],"SELL","1"),{units:1,grossMinor:"1200",cashAfterMinor:"11200",realizedMinor:"200"});
+ assert.equal(m.orderPreview(p,assets[0],"SELL","3").realizedMinor,"599");
+ assert.equal(m.orderPreview(p,assets[0],"SELL","4"),null);assert.equal(m.orderPreview(p,assets[0],"BUY","9"),null);assert.equal(m.orderPreview(p,assets[0],"BUY","1.5"),null);
+ assert.equal(m.orderPreview({...p,totalTrades:1000},assets[0],"SELL","1"),null);assert(m.orderPreview({...p,totalTrades:1000},assets[0],"SELL","3"));
+ assert.deepEqual(m.allocation(p),[{category:"ETF",minor:"3600"}]);assert.equal(m.riskScore(p),3);assert.equal(m.periodPoints(history,7).length,7);
+ assert.deepEqual(m.decodeTrade(trade,order),trade);assert.throws(()=>m.decodeTrade(trade,{...order,units:1}));assert(!m.definitiveRejection(409,"IDEMPOTENCY_CONFLICT"));assert(m.definitiveRejection(409,"INVESTMENT_QUOTE_CHANGED"));
+ console.log("PASS | Centavos, revisao de ordem, custo medio, resultado, alocacao, risco, liquidacao e isolamento");
+ const component=file=>fs.readFileSync(path.join(src,"components","dashboard",file),"utf8"),page=component("investment-page.tsx"),section=component("dashboard-section.tsx"),css=component("investment-page.module.css"),bff=fs.readFileSync(path.join(src,"app","api","banking","[...path]","route.ts"),"utf8");
+ assert.match(section,/case "investments":return <InvestmentPage\/>/);assert.match(bff,/const JSON_ROUTES = new Set\(\[[^\n]*"investments\/order"/);assert.match(bff,/identity.scopeId!==expected/);
+ assert.match(page,/postBanking\("investments\/portfolio",undefined,undefined,scope\)/);assert.match(page,/postBanking\("investments\/order"/);assert.match(page,/persistPending\(scope,order\)/);assert.match(page,/await refreshSnapshot\(\)/);assert.match(page,/if\(pending&&pending.key!==order.key\)return/);
+ assert.doesNotMatch(css,/(?:^|[},])\s*\[data-/m);
+ const sm=await load("statement-model.ts");assert(sm.OPERATIONS.includes("INVESTMENT_BUY")&&sm.OPERATIONS.includes("INVESTMENT_SELL"));assert.equal(sm.categoryLabel("INVESTMENT_BUY"),"Investimentos");
+ const {CATALOG}=await load("i18n/catalog.ts"),{LANGUAGES}=await load("i18n/locale.ts");
+ for(const k of new Set([...page.matchAll(/\bt\("([^"]+)"\)/g)].map(x=>x[1]).concat(["Global Equity Tracker","European Equity Tracker","Euro Bond Basket","Technology Basket","Gold Reference Basket","Euro Liquidity Basket","Buy","Sell","All orders","No portfolio history yet.","Value hidden","No matching assets.","Investment purchase","Investment sale","ETFs","Equities","Bonds","Commodities","Liquidity","Order executed."])))for(const l of LANGUAGES)assert(CATALOG[k]?.[l.locale],k+" / "+l.locale);
+ console.log("PASS | Rota dedicada, ordem pendente recuperavel, BFF, extrato, privacidade, CSS Modules e nove idiomas");
+ if(process.argv[2]==="model")return;
+ if(process.argv[2])throw Error("Use model ou sem argumento");
+ const base="http://127.0.0.1:3000",req=(url,options={})=>fetch(base+url,{...options,cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ const res=await req("/dashboard/investments");assert.equal(res.status,200,"GET /dashboard/investments retornou "+res.status);assert.match(await res.text(),/data-wj-view="dashboard-gate"/);
+ for(const action of ["portfolio","order"]){const json=action==="order";const r=await req("/api/banking/investments/"+action,{method:"POST",headers:{Origin:base,"X-WJ-Expected-Scope":scope,...(json?{"Content-Type":"application/json"}:{})},...(json?{body:"{}"}:{})});assert.equal(r.status,401);}
+ console.log("PASS | Rota Investments e API anonima protegidas sem gravar dados");
+}
+main().catch(e=>{console.error("STOP | "+e.message);process.exitCode=1;});

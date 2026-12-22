@@ -1,0 +1,44 @@
+/* Shared shell keeps its original palette. Only route-content layout changes. */
+.sidebar .sidebar-settings.active {background:var(--nav-active);color:var(--nav-active-ink)}
+.dashboard-quick-links{grid-column:1/-1;grid-row:5;min-width:0;margin-top:24px}
+.dashboard-shortcuts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dashboard-shortcut-card{display:flex;align-items:center;gap:11px;min-width:0;padding:15px;color:var(--ink);text-decoration:none;transition:background .18s ease,box-shadow .18s ease}
+.dashboard-shortcut-card:hover{background:var(--dashboard-hover);box-shadow:0 5px 20px #00000008}
+.shortcut-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:9px;color:var(--dashboard-icon-ink);background:var(--dashboard-inset)}
+.shortcut-copy{flex:1;display:grid;gap:5px;min-width:0}
+.shortcut-copy strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.shortcut-copy small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.dashboard-shortcut-card>svg{flex:none;color:var(--steel)}
+.content.dashboard-module{display:block;min-width:0}
+.dashboard-module>.simulation{margin-bottom:21px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start;margin-block:0 18px}
+.module-grid>.panel{padding:22px;min-width:0;min-height:180px}
+.dashboard-module .module-grid .card-panel{grid-row:auto;grid-column:auto;min-height:260px;align-self:stretch;display:grid;place-items:center}
+.dashboard-module .module-grid .chart-panel{grid-row:auto;grid-column:auto;margin:0}
+.module-panel{padding:22px;min-width:0}
+.module-panel h2{font-size:17px;font-weight:650}
+.module-panel .tool-caption{margin:10px 0 20px}
+.module-panel .service-primary{width:max-content;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.module-action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.module-action-row button{display:inline-flex;gap:8px;align-items:center;padding:12px 16px}
+.module-details{display:grid;gap:0;margin:14px 0 20px}
+.module-details>div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+.module-details dt{color:var(--muted);flex:0 1 40%}
+.module-details dd{margin:0;min-width:0;text-align:end;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-weight:600}
+.module-settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:63px;border-bottom:1px solid var(--line);font-size:13px}
+.module-settings-row:last-child{border-bottom:none}
+.module-settings-row .service-secondary{display:inline-flex;align-items:center;gap:7px;text-align:start}
+.dashboard-module>.statement{margin-top:0}
+.dashboard-module .module-grid+.statement{margin-top:16px}
+.dashboard-module>.benefits-section{margin-top:0}
+.module-unavailable{max-width:680px}
+.module-rate-list{margin-top:8px;display:grid;gap:0}
+.module-rate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.module-rate-row:last-child{border-bottom:0}
+.module-rate-row span{color:var(--muted)}
+.module-rate-row strong{font-weight:650}
+.module-value{font-size:clamp(22px,2.5vw,30px);font-weight:650;font-variant-numeric:tabular-nums;margin:12px 0;display:block;overflow-wrap:anywhere}
+@media(max-width:1100px){.dashboard-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{gap:11px}.module-grid>.panel{padding:18px}}
+@media(max-width:850px){.dashboard-module>.simulation{margin-bottom:17px}.module-grid{grid-template-columns:minmax(0,1fr);gap:12px}.module-grid>.panel,.module-panel{min-height:0;padding:17px}.dashboard-module .module-grid .card-panel{min-height:200px;padding:0}.dashboard-quick-links{margin-top:21px}.dashboard-shortcut-card{padding:12px;gap:8px}.shortcut-icon{width:34px;height:34px}.dashboard-shortcut-card>svg{width:14px}.shortcut-copy strong{font-size:12px}.shortcut-copy small{font-size:11px}.module-details>div{font-size:12px}}
+@media(max-width:350px){.dashboard-shortcuts-grid{grid-template-columns:minmax(0,1fr)}.module-settings-row{flex-wrap:wrap;padding:10px 0}}
+@media(prefers-reduced-motion:reduce){.dashboard-shortcut-card{transition:none}}

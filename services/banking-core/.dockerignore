@@ -1,0 +1,11 @@
+**
+!pom.xml
+!src/
+!src/**
+!container-entrypoint.sh
+!Dockerfile
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/target/

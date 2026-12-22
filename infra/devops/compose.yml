@@ -1,0 +1,93 @@
+# Disposable release candidate stack only. No main-data mounts or published API/DB ports.
+services:
+  postgres:
+    image: ${WJBANK_POSTGRES_IMAGE:?Set verified PostgreSQL image}
+    environment:
+      POSTGRES_DB: wjbank
+      POSTGRES_USER: wjbank_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [admin_password, migrator_password, app_password]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres-init.sh:/docker-entrypoint-initdb.d/01-devops.sh:ro
+      - ../postgres/init/01-roles.sh:/wjbank/01-roles.sh:ro
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","wjbank_admin","-d","wjbank"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [data]
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt: ["no-new-privileges:true"]
+  migrate:
+    image: ${WJBANK_CORE_IMAGE:?Set verified image}
+    command: ["migrate"]
+    secrets: [migrator_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.0
+    restart: "no"
+  banking-core:
+    image: ${WJBANK_CORE_IMAGE:?Set verified image}
+    command: ["app"]
+    secrets: [app_password]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data, ingress]
+    # Shares network namespace with web; only port 3000 is published, Java remains 127.0.0.1:8088.
+    ports:
+      - target: 3000
+        published: "${WJBANK_WEB_PORT:-3400-3499}"
+        host_ip: "127.0.0.1"
+        protocol: tcp
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD","bash","-ec","exec 3<>/dev/tcp/127.0.0.1/8088; printf 'GET /actuator/health HTTP/1.1\r\nHost: 127.0.0.1:8088\r\nConnection: close\r\n\r\n' >&3; read -r line <&3; [[ \"$$line\" == HTTP/*' 200 '* ]]"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: "no"
+  web:
+    image: ${WJBANK_WEB_IMAGE:?Set verified image}
+    network_mode: service:banking-core
+    depends_on:
+      banking-core:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m","/app/.next/cache:rw,nosuid,nodev,size=128m,uid=65532,gid=65532,mode=0700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 2.0
+    restart: "no"
+networks:
+  data:
+    internal: true
+  ingress:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"
+volumes:
+  pg_data:
+secrets:
+  admin_password:
+    file: ${WJBANK_DEVOPS_DIR:?Set disposable secret directory}/admin_password
+  migrator_password:
+    file: ${WJBANK_DEVOPS_DIR:?Set disposable secret directory}/migrator_password
+  app_password:
+    file: ${WJBANK_DEVOPS_DIR:?Set disposable secret directory}/app_password

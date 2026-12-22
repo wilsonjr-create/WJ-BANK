@@ -1,0 +1,76 @@
+/* Scoped exclusively to the access/profile dialog. The dashboard and its theme
+   tokens are not changed. */
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(470px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 30px 32px 22px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #0005;
+}
+.modal::backdrop { background: #071019b8; backdrop-filter: blur(5px); }
+.modal[open] { animation: enter .18s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+.header :global(.brand-mark) { width: 44px; height: 27px; }
+.header :global(.brand-name) { font-size: 16px; }
+.close, .inputAction { display: inline-grid; place-items: center; flex: none; padding: 0; width: 36px; height: 36px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); }
+.close:hover, .inputAction:hover { background: var(--dashboard-feature); color: var(--ink); }
+.title { font-size: clamp(23px,5vw,28px); font-weight: 720; line-height: 1.16; letter-spacing: -.045em; margin: 0 0 9px; }
+.description { margin: 0 0 22px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.form { display: grid; gap: 16px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field label { color: var(--ink); font-weight: 620; font-size: 12px; }
+.field small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.inputRow { display: flex; min-width: 0; align-items: center; gap: 11px; min-height: 52px; border: 1px solid transparent; border-radius: 9px; background: var(--dashboard-inset); color: var(--muted); padding: 0 12px; transition: border-color .16s, box-shadow .16s; }
+.inputRow > svg { flex: none; }
+.inputRow:focus-within { border-color: var(--steel); box-shadow: 0 0 0 2px color-mix(in srgb, var(--steel) 18%, transparent); }
+.inputRow input { flex: 1; min-width: 0; width: 100%; padding: 14px 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 14px; font-weight: 570; font-variant-numeric: tabular-nums; }
+.inputRow input::placeholder { color: var(--muted); font-weight: 450; opacity: .85; }
+.inputRow input[readonly] { letter-spacing: .02em; font-weight: 680; }
+.inputRow input:disabled { opacity: .6; }
+.primary { display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; min-height: 51px; padding: 12px 14px; border: 0; border-radius: 9px; color: var(--dashboard-button-ink); background: var(--dashboard-button); font-size: 14px; font-weight: 710; transition: filter .16s, transform .16s; }
+.primary:hover:not(:disabled) { filter: brightness(1.09); }
+.primary:active:not(:disabled) { transform: translateY(1px); }
+.primary:disabled, .modal button:disabled { opacity: .55; cursor: not-allowed; }
+.alternate { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 17px; color: var(--muted); font-size: 12px; }
+.link { color: var(--steel); font-size: 12px; font-weight: 720; border: 0; background: none; padding: 6px 2px; }
+.link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.demo { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 11px; width: 100%; margin-top: 22px; padding: 13px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); }
+.demo:hover:not(:disabled) .demoIcon { background: var(--dashboard-outline); }
+.demoIcon { width: 40px; height: 40px; display: grid; place-items: center; background: var(--dashboard-inset); color: var(--dashboard-icon-ink); border-radius: 10px; transition: background .16s; }
+.demo strong, .demo small { display: block; }
+.demo strong { font-size: 13px; font-weight: 680; }
+.demo small { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.demo > svg { color: var(--muted); }
+.footer { display: flex; align-items: flex-start; gap: 7px; justify-content: center; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; color: var(--muted); font-size: 10.5px; line-height: 1.45; }
+.footer svg { flex: none; }
+.idCard { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px; background: var(--dashboard-inset); border-radius: 10px; margin: 0 0 14px; }
+.idCard > div { min-width: 0; }
+.idCard small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.idCard strong { display: block; font-size: 17px; letter-spacing: .015em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.idCard .accountRef { font-size: 12px; letter-spacing: 0; }
+.successIcon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--positive); background: color-mix(in srgb, var(--positive) 12%, var(--dashboard-inset)); margin-bottom: 16px; }
+.notice, .error { font-size: 12px; line-height: 1.55; margin: 6px 0 12px; color: var(--muted); }
+.form .notice, .form .error { margin: 0; }
+.error { color: var(--ink); background: color-mix(in srgb, #c36d64 11%, var(--dashboard-inset)); border-left: 2px solid #c36d64; padding: 9px 11px; border-radius: 4px; }
+.sessionActions { display: flex; gap: 16px; align-items: center; margin-top: 20px; }
+.secondary { display: flex; align-items: center; gap: 9px; border: 0; background: var(--dashboard-inset); border-radius: 8px; padding: 12px 15px; font-size: 12px; font-weight: 650; color: var(--ink); }
+.secondary:hover:not(:disabled) { background: var(--dashboard-feature); }
+@media (max-width: 450px) {
+  .modal { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 23px 20px 18px; border-radius: 14px; }
+  .header { margin-bottom: 21px; }
+  .inputRow input { font-size: 16px; }
+  .demo { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] { animation: none; }
+  .modal button, .inputRow { transition: none; }
+}

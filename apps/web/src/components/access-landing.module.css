@@ -1,0 +1,131 @@
+/* Public access only. No global dashboard overrides. */
+.landing {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  background: var(--background);
+  color: var(--ink);
+}
+.brandSide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 64px);
+  overflow: hidden;
+  background: #0e1921;
+  color: #f1f5f7;
+}
+.brandSide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 75% 65%, #354e605c, transparent 62%), linear-gradient(148deg, #1c2a35 0%, transparent 48%);
+}
+.brandHeader, .brandFooter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brandHeader :global(.brand-mark) { width: 49px; height: 30px; }
+.brandHeader :global(.brand-name) { font-size: 19px; }
+.brandRegion { font-size: 12px; letter-spacing: .13em; font-weight: 650; color: #a7bfce; }
+.hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 0 38px;
+  gap: 36px;
+  min-height: 530px;
+}
+.heroCopy h1 { margin: 0; font-size: clamp(35px, 3.65vw, 57px); letter-spacing: -.055em; line-height: 1.12; font-weight: 630; }
+.heroCopy p { max-width: 365px; color: #b7c7d1; margin: 18px 0 0; line-height: 1.65; font-size: 14px; }
+.cardStage { position: relative; display: grid; place-items: center; min-height: 220px; padding: 12px 5% 26px; }
+.ambient { position: absolute; inset: 20% -40% -5% -30%; background: radial-gradient(ellipse, #55798a16, transparent 62%); pointer-events: none; }
+.bankCard {
+  position: relative;
+  width: min(100%, 370px);
+  aspect-ratio: 1.62;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(17px, 2.1vw, 25px);
+  border-radius: 15px;
+  border: 1px solid #9aafbd4c;
+  background: repeating-linear-gradient(0deg, #ffffff03 0px, #ffffff03 1px, transparent 1px, transparent 3px), linear-gradient(137deg, #20323e, #3e505b 53%, #1a2933);
+  color: #edf3f6;
+  box-shadow: 0 22px 48px #0006, inset 0 1px 0 #ffffff12;
+  transform: rotate(-7deg);
+}
+.cardHead, .cardFoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cardHead :global(.brand-mark) { width: 39px; height: 25px; }
+.cardHead :global(.brand-name) { font-size: 14px; }
+.cardHead > span:last-child, .cardFoot > span:last-child { font-size: 10px; letter-spacing: .12em; font-weight: 680; color: #d1e0e9; }
+.chipRow { display: flex; align-items: center; gap: 11px; color: #d1dae0; }
+.chip { height: 29px; width: 39px; border-radius: 5px; border: 1px solid #a7b4bf; background: linear-gradient(90deg, transparent 31%, #8898a3 32%, #8898a3 34%, transparent 35%, transparent 64%, #8898a3 65%, #8898a3 67%, transparent 68%), linear-gradient(0deg, transparent 48%, #8898a3 49%, #8898a3 52%, transparent 53%), linear-gradient(130deg, #bbc6ce, #e0e5e8); }
+.cardFoot > span:first-child { letter-spacing: .18em; font-size: 17px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.brandFooter { border-top: 1px solid #ffffff20; padding-top: 18px; font-size: 11px; color: #a0b2bf; }
+.brandFooter > span:first-child { letter-spacing: .08em; }
+.accessSide {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: clamp(24px, 3vw, 48px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--ink);
+}
+.accessHeader { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.mobileBrand { display: none; }
+.headerLabel { font-size: 12px; font-weight: 600; color: var(--muted); }
+.formArea { flex: 1; display: grid; place-items: center; min-width: 0; padding: 30px 0; }
+.formShell { width: min(100%, 410px); min-width: 0; }
+.formShell h2 { font-size: clamp(27px, 3vw, 34px); margin-bottom: 10px; }
+.tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin: 0 0 29px; }
+.tabs button { border: 0; background: transparent; padding: 0 0 12px; color: var(--muted); font-size: 13px; font-weight: 600; position: relative; }
+.tabs button[aria-pressed="true"] { color: var(--ink); font-weight: 750; }
+.tabs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--steel); border-radius: 2px; }
+.tabs button:disabled { opacity: .55; cursor: not-allowed; }
+.tabs button:hover:not(:disabled) { color: var(--ink); }
+@media(min-width: 1600px) {
+  .hero { max-width: 660px; width: 100%; margin-inline: auto; }
+  .bankCard { width: min(100%, 430px); }
+  .formShell { width: min(100%, 440px); }
+}
+@media(max-width: 900px) {
+  .brandSide { padding: 30px; }
+  .heroCopy h1 { font-size: 38px; }
+  .cardStage { padding-inline: 0; min-height: 185px; }
+}
+@media(max-width: 760px) {
+  .landing { display: block; }
+  .brandSide { display: none; }
+  .accessSide { min-height: 100dvh; padding: 22px clamp(20px, 6vw, 44px); }
+  .accessHeader { justify-content: space-between; gap: 10px; }
+  .mobileBrand { display: block; }
+  .mobileBrand :global(.brand-mark) { width: 40px; height: 25px; }
+  .mobileBrand :global(.brand-name) { font-size: 16px; }
+  .headerLabel { display: none; }
+  .formArea { align-items: center; padding: 34px 0 28px; }
+  .tabs { margin-bottom: 24px; }
+  .formShell h2 { font-size: 28px; }
+}
+@media(max-height: 700px) and (min-width: 761px) {
+  .hero { padding: 25px 0; gap: 18px; min-height: 410px; }
+  .heroCopy h1 { font-size: 36px; }
+  .cardStage { min-height: 180px; padding-bottom: 10px; }
+  .bankCard { max-width: 295px; }
+  .formArea { padding: 24px 0; }
+}
+@media(prefers-reduced-motion: reduce) { .landing * { scroll-behavior: auto; } }
+
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font-size:12px;font-weight:620;padding:6px}.back:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:420px){.accessHeader{gap:4px}.headerLabel{display:none}.back{font-size:11px;padding:4px}.mobileBrand :global(.brand-mark){width:34px}.mobileBrand :global(.brand-name){font-size:12px}}

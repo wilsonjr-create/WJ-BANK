@@ -1,0 +1,57 @@
+name: WJ BANK / CI and release candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wjbank-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies and audit
+        working-directory: apps/web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+          npm run assets:flags
+      - name: Model and security contracts
+        run: node scripts/wjbank-homologation.cjs model
+      - name: Build, smoke, scan and release gate
+        run: node scripts/wjbank-devops.cjs verify
+        if: github.event_name != 'workflow_dispatch'
+      - name: Build and archive exact release candidate
+        run: node scripts/wjbank-devops.cjs candidate
+        if: github.event_name == 'workflow_dispatch'
+      - name: Upload sanitized test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: wjbank-validation
+          path: |
+            reports/WJ-BANK-DEVOPS-*.json
+            reports/WJ-BANK-HOMOLOGACAO-*.json
+            reports/WJ-BANK-RECOVERY-*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload immutable candidate archive
+        if: success() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: wjbank-candidate-${{ github.sha }}
+          path: reports/devops-candidate-*/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

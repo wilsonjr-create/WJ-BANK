@@ -1,0 +1,60 @@
+/* Extend the already-approved WJ card and dashboard design tokens. */
+.creditArtwork{background:repeating-linear-gradient(0deg,#ffffff03 0px,#ffffff03 1px,transparent 1px,transparent 3px),linear-gradient(130deg,#202b34 0%,#46545e 48%,#293942 73%,#17242e 100%)}
+.creditArtwork.virtual{background:linear-gradient(137deg,#192b39,#3c5264 55%,#1d2d39)}
+.creditProduct{color:#e2e8eb;font-size:10px;font-weight:630;letter-spacing:.17em}
+.bigAmount{display:block;font-size:clamp(31px,3.5vw,49px);font-weight:680;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.usageTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.usageTitle strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.usageTrack{height:7px;border-radius:5px;background:var(--dashboard-inset);overflow:hidden}
+.usageTrack span{display:block;height:100%;background:var(--steel);border-radius:5px;transition:inline-size .25s ease}
+.creditDetails{display:grid;gap:0;margin:0}
+.creditDetails>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.creditDetails>div:last-child{border-bottom:0}
+.creditDetails dt{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.creditDetails dd{margin:0;color:var(--ink);font-weight:650;text-align:end;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.invoiceHero{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0 4px}
+.invoiceHero>div{display:grid;gap:8px;min-width:0}
+.invoiceHero>div span,.invoiceDates span,.paymentTotal span,.preview span{font-size:12px;color:var(--muted);line-height:1.45}
+.invoiceHero>div strong{font-size:clamp(25px,2.5vw,36px);font-weight:670;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.invoiceStatus{font-size:11px;color:var(--steel);padding:5px 8px;border-radius:5px;background:var(--dashboard-inset);max-width:45%;overflow-wrap:anywhere}
+.invoiceStatus[data-status=paid]{color:var(--positive)}
+.invoiceStatus[data-status=overdue]{color:var(--ink);box-shadow:inset 2px 0 var(--muted)}
+.invoiceDates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--dashboard-inset);border-radius:7px;padding:12px}
+.invoiceDates>div{display:grid;gap:6px;min-width:0}
+.invoiceDates strong{font-size:13px;overflow-wrap:anywhere}
+.lines{display:grid;gap:0;border-top:1px solid var(--line);padding-top:9px;max-height:188px;overflow:auto;scrollbar-width:thin}
+.subheading{font-size:12px;color:var(--muted);padding-bottom:6px}
+.lines>div{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:8px 0;font-size:12px;border-bottom:1px solid var(--line)}
+.lines>div:last-child{border-bottom:0}
+.lines>div>span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.lines small,.invoiceList small,.activityRow small{font-size:11px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.lines strong{font-weight:650;text-align:end;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.segment{display:flex;gap:4px;padding:3px;background:var(--dashboard-inset);border-radius:7px;min-width:0}
+.segment button{flex:1;min-width:0;padding:9px 8px;text-align:center;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:12px;font-weight:620;overflow-wrap:anywhere}
+.segment button[aria-pressed=true]{color:var(--ink);background:var(--dashboard-feature)}
+.segment button:hover{color:var(--ink)}
+.paymentTotal,.preview{display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--dashboard-inset);border-radius:7px;padding:12px}
+.paymentTotal strong,.preview strong{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:end}
+.preview{flex-wrap:wrap}
+.preview small{flex-basis:100%;font-size:11px;color:var(--muted)}
+.separator{height:1px;background:var(--line);margin:4px 0}
+.invoiceList{display:grid;gap:3px;max-height:223px;overflow:auto;scrollbar-width:thin}
+.invoiceList button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;gap:8px;align-items:center;text-align:start;background:transparent;color:var(--ink);border:0;border-radius:7px;padding:9px 8px;border-bottom:1px solid var(--line);min-width:0}
+.invoiceList button:hover,.invoiceList button[aria-pressed=true]{background:var(--dashboard-inset)}
+.invoiceList button>span{display:grid;gap:4px;min-width:0}
+.invoiceList strong{font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.invoiceList button>strong{text-align:end;font-variant-numeric:tabular-nums}
+.invoiceList svg{color:var(--steel)}
+.historySegment{align-self:flex-start;min-width:min(260px,100%)}
+.activityList{display:grid;min-width:0}
+.activityHead,.activityRow{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,.85fr) minmax(80px,.65fr) minmax(120px,1fr);gap:12px;align-items:center}
+.paymentHead,.paymentRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr);gap:10px}
+.activityHead,.paymentHead{font-size:11px;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line)}
+.activityRow,.paymentRow{padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.45}
+.activityRow:last-child,.paymentRow:last-child{border-bottom:0}
+.activityRow>div{display:grid;gap:4px;min-width:0}
+.activityRow strong,.paymentRow strong{font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.activityRow strong[data-approved=true]{color:var(--positive)}
+.paymentHead>span:last-child,.paymentRow>strong:last-child{text-align:end}
+@media(max-width:560px){.activityHead{display:none}.activityRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.activityRow>div:last-child{text-align:end}.invoiceDates{padding:10px}.invoiceDates strong{font-size:12px}.historySegment{align-self:stretch}.bigAmount{font-size:36px}.paymentRow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.usageTrack span{transition:none}}

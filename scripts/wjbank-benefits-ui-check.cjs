@@ -1,0 +1,40 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const root=path.resolve(__dirname,".."),src=path.join(root,"apps","web","src"),lib=path.join(src,"lib");
+const load=file=>import(pathToFileURL(path.join(lib,file)).href);
+const scope="11111111-1111-1111-1111-111111111111",other="22222222-2222-2222-2222-222222222222",id="33333333-3333-3333-3333-333333333333",key="44444444-4444-4444-4444-444444444444";
+async function main(){
+ const m=await load("benefit-model.ts");
+ const period="2026-12",at="2026-12-21T12:00:00Z",expires="2027-01-20T12:00:00Z";
+ const catalog=m.CODES.map((code,i)=>({code,category:m.CATEGORIES[i%6],points:i===0?300:800,valueMinor:"500",minTier:i===0?1:i===1?3:2,validDays:30,featured:i===0,redeemedThisMonth:i===0}));
+ const welcome={id,kind:"WELCOME",period:null,points:1200,recordedAt:at,replayed:false,simulated:true};
+ const monthly={id:other,kind:"MONTHLY",period,points:400,recordedAt:at,replayed:false,simulated:true};
+ const request={key,offerCode:m.CODES[0],points:300,period};
+ const redemption={...request,id,valueMinor:"500",coupon:"WJ-DEMO-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",recordedAt:at,expiresAt:expires,usedAt:null,status:"ACTIVE",replayed:false,simulated:true};
+ const p={scopeId:scope,simulated:true,currency:"EUR",asOf:at,period,accountStatus:"ACTIVE",earned:1600,spent:300,points:1300,tier:2,enrolled:true,monthlyClaimed:true,nextMonthlyAt:"2027-01-01",redemptionCount:1,activeCount:1,offers:catalog,grants:[monthly,welcome],redemptions:[redemption]};
+ assert.deepEqual(m.decodeProfile(p,scope),p);
+ assert.equal(m.eligibility(p,catalog[0]),"REDEEMED");assert.equal(m.eligibility(p,catalog[1]),"TIER");assert.equal(m.eligibility(p,catalog[2]),"AVAILABLE");assert.equal(m.eligibility({...p,points:100},catalog[2]),"POINTS");
+ assert.equal(m.eligibility({...p,accountStatus:"FROZEN"},catalog[2]),"ACCOUNT");
+ assert.deepEqual(m.tierProgress(1600),{tier:2,next:2800,remaining:1200,percent:0});assert.equal(m.tierProgress(2800).percent,100);
+ assert.equal(m.activity(p).reduce((n,x)=>n+x.points,0),p.points);
+ for(const bad of [{...p,scopeId:other},{...p,points:1301},{...p,tier:3},{...p,monthlyClaimed:false},{...p,activeCount:2},{...p,nextMonthlyAt:"2027-02-01"},{...p,redemptions:[{...redemption,expiresAt:at}]},{...p,offers:[...catalog.slice(1),catalog[1]]}])assert.throws(()=>m.decodeProfile(bad,scope));
+ assert.deepEqual(m.decodeRedemption(redemption,request),redemption);assert.throws(()=>m.decodeRedemption(redemption,{...request,points:301}));
+ assert.throws(()=>m.decodeRedemption({...redemption,status:"USED",usedAt:expires}));
+ assert(!m.definitiveRejection(409,"IDEMPOTENCY_CONFLICT"));assert(m.definitiveRejection(409,"BENEFIT_ALREADY_REDEEMED"));
+ assert(!m.validRedeem({...request,period:"2026-13"}));assert(!m.validRedeem({...request,points:0}));
+ console.log("PASS | Pontos reconciliados, niveis, validade, resgate, recibos, elegibilidade, escopos e replay");
+ const component=file=>fs.readFileSync(path.join(src,"components","dashboard",file),"utf8"),page=component("benefits-page.tsx"),section=component("dashboard-section.tsx"),css=component("benefits-page.module.css"),bff=fs.readFileSync(path.join(src,"app","api","banking","[...path]","route.ts"),"utf8");
+ assert.match(section,/case "benefits":return <BenefitsPage\/>/);assert.match(bff,/identity.scopeId!==expected/);assert.match(bff,/const JSON_ROUTES = new Set\(\[[^\n]*"benefits\/claim","benefits\/redeem","benefits\/use"/);
+ for(const a of ["profile","claim","redeem","use"])assert(page.includes('postBanking("benefits/'+a+'"'));
+ assert.match(page,/savePending\(scope,req\)/);assert.match(page,/pending&&pending.key!==req.key/);assert.match(page,/if\(!visible\|\|r.status!=="ACTIVE"\)return/);assert.doesNotMatch(css,/(?:^|[},])\s*\[data-/m);
+ const {CATALOG}=await load("i18n/catalog.ts"),{LANGUAGES}=await load("i18n/locale.ts");
+ for(const k of new Set([...page.matchAll(/\bt\("([^"]+)"\)/g)].map(x=>x[1]).concat(["Coffee experience","Dining experience","City mobility","Reading & lifestyle","Digital entertainment","Airport lounge experience","Travel essentials","Wellbeing experience","Redeem","Active account required","Join WJ Rewards first.","Redeemed this month","Tier required","Not enough points","Reward redemption limit reached.","Claimed","Join","Claim","Welcome points credited.","Monthly points credited.","Reward redeemed.","Demo voucher marked as used.","No matching rewards.","All vouchers","Active","Used","Expired","All activity","Points earned","Points spent","Copied","Copy demo code","Travel","Dining","Shopping","Mobility","Digital","Lifestyle","A fictional café voucher.","A fictional restaurant voucher.","A fictional local transport voucher.","A fictional bookstore voucher.","A fictional entertainment voucher.","A fictional airport lounge voucher.","A fictional travel accessory voucher.","A fictional wellness voucher."])))for(const l of LANGUAGES)assert(CATALOG[k]?.[l.locale],k+" / "+l.locale);
+ console.log("PASS | Pagina dedicada, pendencia recuperavel, privacidade, BFF, CSS Modules e nove idiomas");
+ if(process.argv[2]==="model")return;if(process.argv[2])throw Error("Use model ou sem argumento");
+ const base="http://127.0.0.1:3000",req=(url,options={})=>fetch(base+url,{...options,cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ const res=await req("/dashboard/benefits");assert.equal(res.status,200,"GET /dashboard/benefits retornou "+res.status);assert.match(await res.text(),/data-wj-view="dashboard-gate"/);
+ for(const action of ["profile","claim","redeem","use"]){const json=action!=="profile";const r=await req("/api/banking/benefits/"+action,{method:"POST",headers:{Origin:base,"X-WJ-Expected-Scope":scope,...(json?{"Content-Type":"application/json"}:{})},...(json?{body:"{}"}:{})});assert.equal(r.status,401);}
+ console.log("PASS | Rota Benefits e APIs anonimas protegidas sem gravar dados");
+}
+main().catch(e=>{console.error("STOP | "+e.message);process.exitCode=1;});

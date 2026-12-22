@@ -1,0 +1,19 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 30s
+tests:
+  - interval: 30s
+    input_series:
+      - series: 'wjbank_backend_up{job="wjbank-local",instance="exporter:9100"}'
+        values: '1 0 0 0 0'
+      - series: 'wjbank_postgres_up{job="wjbank-local",instance="exporter:9100"}'
+        values: '1 1 1 1 1'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: WJBankBackendUnavailable
+        exp_alerts:
+          - exp_labels: {job: "wjbank-local",instance: "exporter:9100",severity: critical}
+            exp_annotations: {summary: "Banking API health or authenticated metrics unavailable"}
+      - eval_time: 2m
+        alertname: WJBankPostgresUnavailable
+        exp_alerts: []

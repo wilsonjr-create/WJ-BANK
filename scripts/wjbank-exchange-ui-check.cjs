@@ -1,0 +1,43 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const root=path.resolve(__dirname,".."),src=path.join(root,"apps","web","src"),lib=path.join(src,"lib");
+const load=file=>import(pathToFileURL(path.join(lib,file)).href);
+const scope="11111111-1111-1111-1111-111111111111",other="22222222-2222-2222-2222-222222222222",id="33333333-3333-3333-3333-333333333333";
+async function main(){
+ const m=await load("exchange-model.ts");
+ assert.equal(m.parseMinor("100,05","EUR"),"10005");assert.equal(m.parseMinor("١٠٠٫٠٥","EUR"),"10005");assert.equal(m.parseMinor("100.01","JPY"),null);assert.equal(m.parseMinor("0","EUR"),null);
+ assert.equal(m.parseMinor("1000001","EUR"),null);assert.equal(m.rateUnits("0"),null);assert.equal(m.rateUnits("1e2"),null);
+ assert.deepEqual(m.quote("EUR","USD","10000","1","1.2"),{feeMinor:"50",receivedMinor:"11940"});
+ assert.deepEqual(m.quote("EUR","JPY","100","1","150"),{feeMinor:"1",receivedMinor:"149"});
+ assert.deepEqual(m.quote("USD","EUR","12000","1.2","1"),{feeMinor:"60",receivedMinor:"9950"});
+ assert.equal(m.quote("EUR","EUR","100","1","1"),null);assert.equal(m.quote("EUR","JPY","1","1","0.01"),null);
+ const rates=Object.fromEntries(m.CURRENCIES.map(c=>[c,c==="EUR"?"1":"1.2"]));
+ const days=[{day:"2026-12-01",rates},{day:"2026-12-18",rates},{day:"2026-12-21",rates}];
+ const market={scopeId:scope,source:"ECB",base:"EUR",simulated:true,retrievedAt:"2026-12-21T17:00:00Z",providerUnavailable:false,usable:true,days};
+ assert.deepEqual(m.decodeMarket(market,scope),market);assert.equal(m.windowDays(days,7).length,2);
+ for(const bad of [{...market,scopeId:other},{...market,days:[]},{...market,days:[...days,days[0]]},{...market,days:[{day:"2026-02-30",rates}]},{...market,days:[{day:days[0].day,rates:{...rates,USD:"0"}}]}])assert.throws(()=>m.decodeMarket(bad,scope));
+ const watch={currency:"USD",favorite:true,direction:"ABOVE",threshold:"1.2",version:1};
+ assert(m.triggered(watch,days[0]));assert(!m.triggered({...watch,threshold:"1.3"},days[0]));
+ const sim={id,source:"EUR",target:"USD",amountMinor:"10000",feeMinor:"50",receivedMinor:"11940",sourceRate:"1",targetRate:"1.2",day:"2026-12-21",recordedAt:"2026-12-21T17:30:00Z"};
+ const profile={scopeId:scope,simulated:true,watch:[watch],simulations:[sim]};
+ assert.deepEqual(m.decodeProfile(profile,scope),profile);
+ for(const bad of [{...profile,scopeId:other},{...profile,watch:[watch,watch]},{...profile,simulations:[{...sim,receivedMinor:"11941"}]},{...profile,simulations:[sim,sim]}])assert.throws(()=>m.decodeProfile(bad,scope));
+ assert.match(m.money("11940","USD","en-GB"),/119\.40/);assert.match(m.money("149","JPY","en-GB"),/149/);
+ console.log("PASS | Conversao bidirecional, JPY sem decimais, arredondamento de taxa, escopos, historico real e alertas");
+ const component=file=>fs.readFileSync(path.join(src,"components","dashboard",file),"utf8");
+ const page=component("exchange-page.tsx"),section=component("dashboard-section.tsx"),css=component("exchange-page.module.css"),bff=fs.readFileSync(path.join(src,"app","api","banking","[...path]","route.ts"),"utf8");
+ assert.match(section,/case "exchange":return <ExchangePage\/>/);assert.match(bff,/identity.scopeId!==expected/);assert.match(bff,/const JSON_ROUTES = new Set\(\["exchange\/watch","exchange\/simulate"/);
+ for(const act of ["market","profile","watch","simulate"])assert(page.includes('postBanking("exchange/'+act+'"'));
+ assert.doesNotMatch(css,/(?:^|[},])\s*\[data-/m);
+ const {CATALOG}=await load("i18n/catalog.ts"),{LANGUAGES}=await load("i18n/locale.ts");
+ for(const k of new Set([...page.matchAll(/\bt\("([^"]+)"\)/g)].map(x=>x[1]).concat(["Preferences saved.","Simulation saved."])))for(const l of LANGUAGES)assert(CATALOG[k]?.[l.locale],k+" / "+l.locale);
+ console.log("PASS | Rota dedicada, nove idiomas, BFF, privacidade e CSS Modules com escopo local");
+ if(process.argv[2]==="model")return;
+ if(process.argv[2])throw Error("Use model ou sem argumento");
+ const base="http://127.0.0.1:3000",req=(url,options={})=>fetch(base+url,{...options,cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+ const res=await req("/dashboard/exchange");assert.equal(res.status,200,"GET /dashboard/exchange retornou "+res.status);assert.match(await res.text(),/data-wj-view="dashboard-gate"/);
+ for(const action of ["market","profile","watch","simulate"]){const json=action==="watch"||action==="simulate";const r=await req("/api/banking/exchange/"+action,{method:"POST",headers:{Origin:base,"X-WJ-Expected-Scope":scope,...(json?{"Content-Type":"application/json"}:{})},...(json?{body:"{}"}:{})});assert.equal(r.status,401);}
+ console.log("PASS | Rota e APIs de cambio anonimas bloqueadas sem gravar dados");
+}
+main().catch(e=>{console.error("STOP | "+e.message);process.exitCode=1;});

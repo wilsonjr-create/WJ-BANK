@@ -1,0 +1,9 @@
+# ADR 0017 — Private recipient directory (simulation)
+Status: implemented in phase 03.10; local acceptance pending.
+- Reuse session authentication, CSRF, same-origin BFF and immutable transfer ledger. Exact lookup by WJ ID or WJ-SIM account reference only; no directory enumeration, user names, balances, scope IDs of targets, credentials or external account data.
+- PostgreSQL V9 is additive. Address-book contacts belong to registered owners. Target must be a different active registered primary account at creation. Unique owner/target and 100-contact cap; serialize writes per owner, version updates/deletes and replay identical creates. Contacts may remain saved if target later becomes inactive. Delete is directory-only; it never removes financial events.
+- Runtime has EXECUTE on explicit SECURITY DEFINER functions with fixed search path, not table access. Caller scope comes exclusively from authenticated principal (not request body); this is application authorization, not protection against a compromised runtime role. Process-local throttles limit exact lookup, reads, writes; distributed production would need shared rate limiting and abuse monitoring.
+- Individual history derives from committed internal transfers for the two accounts, all-time cent totals with latest 50 rows. No fake history or financial mutations by directory.
+- BFF validates expected session scope using captured cookies. React request data is scope-keyed and shared through PostgreSQL rather than localStorage. Transfers use the same persisted names and favourites. Demo does not browse or save recipients. No real bank, IBAN, or payment network.
+- Existing palette, layout, theme, translations, privacy mode and responsive shell unchanged.
+- Acceptance: run unit suite, isolated HTTP scenario (separate PostgreSQL/Spring processes), frontend build/typecheck and anonymous route/model checks. No production data is written by homologation.

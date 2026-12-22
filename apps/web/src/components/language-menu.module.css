@@ -1,0 +1,16 @@
+.wrapper {position:relative;flex:none;color:inherit}
+.trigger {display:flex;align-items:center;gap:5px;border:0;background:transparent;color:inherit;min-height:36px;padding:6px 7px;border-radius:5px;font-size:11px;font-weight:650}
+.activeFlag {width:19px;height:14px;object-fit:cover;border-radius:2px;flex:none}
+.trigger:hover {background:#90a9ba1c}
+.panel {position:absolute;inset-block-start:calc(100% + 9px);inset-inline-end:0;z-index:90;width: min(245px,calc(100vw - 32px));max-height:min(520px,75dvh);overflow:auto;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px #0005}
+.option {direction:ltr;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;background:none;text-align:left;color:inherit;border-radius:5px}
+.option:hover,.option[aria-pressed="true"] {background:var(--dashboard-feature)}
+.option img {width:22px;height:16px;object-fit:cover;border-radius:2px;flex:none}
+.option span {flex:1;min-width:0}
+.option strong,.option small {display:block;font-size:12px;line-height:1.4}
+.option small {color:var(--muted);font-size:10.5px}
+@media(max-width:380px){.trigger {padding-inline:3px;gap:2px}.trigger span{display:none}}
+
+.option > span {direction:ltr;text-align:left}
+.option > svg {flex:none}
+@media(max-width:460px){.trigger[data-compact] span{display:none}.trigger[data-compact]{padding-inline:3px;gap:3px}}
